@@ -8,7 +8,8 @@
 .atlas-orbit {
   position: absolute;
   inset-inline: 0;
-  top: calc(52.9% - 17vw);
+  /* 615px at the 1920 × 2564 Figma frame. Front depth adds about 90px. */
+  top: calc(23.986% - 17vw);
   height: 34vw;
   touch-action: pan-y pinch-zoom;
 }
@@ -27,7 +28,7 @@
   border-radius: min(1.042vw, 20px);
   background: transparent;
   touch-action: inherit;
-  cursor: pointer;
+
 }
 
 .orbit-card-face {
@@ -49,22 +50,25 @@
   outline-offset: 4px;
 }
 
-.orbit-pause {
-  position: absolute;
-  z-index: 20;
-  top: calc(100% + 2vw);
-  right: clamp(.75rem, 3vw, 3rem);
-  padding: .5em .85em;
-  border: 1px solid currentColor;
-  border-radius: 100px;
-  background: var(--color-dark-background);
-  color: var(--color-warm-ivory);
-  font: inherit;
-  font-size: clamp(.75rem, 1vw, 1rem);
-  cursor: pointer;
+.orbit-product { cursor: pointer; }
+
+.orbit-product .orbit-card-face { position: relative; overflow: hidden; }
+
+.orbit-product img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.orbit-pause:disabled { cursor: default; }
+.orbit-product .orbit-card-face:has(img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(175deg, rgb(24 25 45 / 14%), transparent 58%);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-card-face { transition: none; }

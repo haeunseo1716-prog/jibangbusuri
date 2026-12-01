@@ -1,17 +1,18 @@
 const gallery = document.querySelector('.atlas-orbit')
 const cards = [...gallery.querySelectorAll('.orbit-card')]
-const pause = gallery.querySelector('.orbit-pause')
+const status = gallery.querySelector('#orbit-status')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const turn = 2 * Math.PI
 const step = turn / cards.length
 const speed = turn / 90_000
 const manualDelay = 2000
 
-let angle = Math.PI / 6
+let angle = 0
 let width = 0
 let visible = false
 let userPaused = false
 let pointer
+let suppressPointerClick = false
 let manualUntil = 0
 let hover
 let focus
@@ -22,7 +23,7 @@ let listeners
 
 function draw() {
   const radius = width * .32
-  const elevation = .24
+  const elevation = .12
   const camera = width * 1.65
   const depth = cards.map((card, index) => {
     const phase = angle + index * step
@@ -72,17 +73,10 @@ function move(delta) {
   sync()
 }
 
-function updatePause() {
-  pause.disabled = motion.matches
-  pause.textContent = motion.matches ? '모션 줄이기 적용 중' : '자동 회전 정지'
-  pause.setAttribute('aria-pressed', String(userPaused || motion.matches))
-}
-
 function activate() {
   listeners = new AbortController()
   const { signal } = listeners
   gallery.hidden = false
-  updatePause()
   width = gallery.clientWidth
   draw()
 
@@ -128,21 +122,22 @@ function activate() {
       focus = undefined
       sync()
     }, { signal })
-    card.addEventListener('click', () => {
-      angle = -index * step
-      manualUntil = performance.now() + manualDelay
-      draw()
-      sync()
-    }, { signal })
+    if (card.matches('a')) {
+      card.addEventListener('click', event => {
+        if (event.detail && suppressPointerClick) event.preventDefault()
+      }, { signal })
+    }
   })
 
-  pause.addEventListener('click', () => {
-    userPaused = !userPaused
-    updatePause()
-    sync()
-  }, { signal })
-
   gallery.addEventListener('keydown', event => {
+    if (event.code === 'Space' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault()
+      if (event.repeat || motion.matches) return
+      userPaused = !userPaused
+      status.textContent = userPaused ? '자동 회전 정지' : '자동 회전 재개'
+      sync()
+      return
+    }
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     event.preventDefault()
     const direction = event.key === 'ArrowRight' ? 1 : -1
@@ -165,7 +160,9 @@ function activate() {
   }, { passive: false, signal })
 
   gallery.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.pointerType !== 'touch' || event.target === pause) return
+    if (!event.isPrimary) return
+    suppressPointerClick = false
+    if (event.pointerType !== 'touch') return
     clearHover()
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.clientX }
   }, { signal })
@@ -176,6 +173,7 @@ function activate() {
     if (!pointer.dragging) {
       if (Math.abs(delta) < 8 || Math.abs(delta) <= Math.abs(event.clientY - pointer.y)) return
       pointer.dragging = true
+      suppressPointerClick = true
       gallery.setPointerCapture(event.pointerId)
     }
     if (motion.matches && Math.abs(event.clientX - pointer.start) < 32) return
@@ -191,15 +189,15 @@ function activate() {
     sync()
   }
 
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  for (const type of ['pointerup', 'pointercancel']) {
     gallery.addEventListener(type, finishDrag, { signal })
   }
+  gallery.addEventListener('lostpointercapture', event => {
+    if (event.target === gallery) finishDrag(event)
+  }, { signal })
 
   document.addEventListener('visibilitychange', sync, { signal })
-  motion.addEventListener('change', () => {
-    updatePause()
-    sync()
-  }, { signal })
+  motion.addEventListener('change', sync, { signal })
 
   addEventListener('pagehide', () => {
     listeners.abort()
