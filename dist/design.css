@@ -1,5 +1,33 @@
 @font-face {
-  font-family: "Cinzel Pose";
+  font-family: "Cinzel";
+  src: url("assets/fonts/cinzel-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/pretendard-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/pretendard-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/pretendard-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cinzel";
   src: url("assets/fonts/cinzel-regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
@@ -44,10 +72,10 @@ body {
   justify-content: space-between;
   gap: 1rem;
   min-height: 64px;
-  padding: 20px clamp(1rem, 2.083vw, 40px);
+  padding: 20px clamp(1rem, calc(100vw / 48), 40px);
   border: 0;
   background: rgb(181 154 101 / 70%);
-  color: var(--color-dark-background);
+  color: var(--color-warm-ivory);
 }
 
 .visual-page .site-header {
@@ -73,7 +101,8 @@ body {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -.025em;
+  letter-spacing: .02em;
+  text-align: center;
 }
 
 .site-header nav [aria-current="page"] {
@@ -84,7 +113,7 @@ body {
 .brand {
   display: grid;
   place-items: center;
-  flex: 0 0 76px;
+  flex: 0 0 76.05133px;
   height: 24px;
 }
 
@@ -101,13 +130,6 @@ body {
   width: 24px;
   height: 24px;
 }
-
-body:not(.visual-page) .header-search {
-  position: absolute;
-  inset-inline-end: clamp(1rem, 2.083vw, 40px);
-}
-
-body:not(.visual-page) .site-header { padding-inline-end: max(40px, 2.083vw); }
 
 .header-search::before {
   content: "";
@@ -126,6 +148,18 @@ body:not(.visual-page) .site-header { padding-inline-end: max(40px, 2.083vw); }
   border-top: 2px solid currentColor;
   transform: rotate(45deg);
   transform-origin: left;
+}
+
+.design-shell {
+  background: var(--color-dark-background);
+  color: var(--color-warm-ivory);
+}
+
+.design-shell main { min-height: max(0px, calc(56.25vw - 64px)); }
+
+.design-shell footer {
+  background: var(--color-warm-ivory);
+  color: var(--color-dark-background);
 }
 
 .visual-page main { padding: 0; }
@@ -164,22 +198,22 @@ body:not(.visual-page) .site-header { padding-inline-end: max(40px, 2.083vw); }
   top: max(72px, 6.667%);
   left: 3.333%;
   color: var(--color-antique-gold);
-  font-size: clamp(2.25rem, 6.25vw, 7.5rem);
+  font-size: clamp(2.25rem, calc(100vw * 112 / 1920), 7rem);
   font-weight: 700;
-  letter-spacing: -.02em;
+  letter-spacing: .02em;
   text-shadow: -4px -4px 4px rgb(23 23 23 / 20%);
 }
 
 .pose-list {
   top: max(75px, 25.556%);
-  left: 79.167%;
-  width: 12.5%;
+  right: 8.33333%;
+  width: max(5.5rem, 12.5%);
   display: grid;
   gap: min(1.25vw, 24px);
   padding: 0;
   list-style: none;
   color: var(--color-warm-ivory);
-  font-family: "Cinzel Pose", var(--font-display);
+  font-family: var(--font-display);
   font-size: clamp(.65rem, 1.25vw, 1.5rem);
   text-align: center;
 }
@@ -209,6 +243,16 @@ body:not(.visual-page) .site-header { padding-inline-end: max(40px, 2.083vw); }
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (min-width: 1440px) {
+  .site-header nav ul {
+    display: grid;
+    grid-template-columns: 56px 92px 77px 105px 45px;
+    column-gap: min(calc(100vw * 200 / 1920), 200px);
+  }
+
+  .site-header nav a { display: block; }
 }
 
 @media (max-width: 1100px) {
