@@ -118,6 +118,14 @@ body {
   background: var(--color-asset-placeholder);
 }
 
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .hero::after {
   content: "";
   position: absolute;
@@ -169,7 +177,6 @@ body {
   background: var(--color-asset-placeholder);
   border: 0;
   border-radius: min(1.042vw, 20px);
-  outline: 1px solid rgb(245 243 238 / 35%);
 }
 
 .review-content {
