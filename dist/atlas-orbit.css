@@ -3,45 +3,57 @@
 .atlas-figure {
   z-index: 10;
   pointer-events: none;
+  transform: scale(.83);
+  transform-origin: center bottom;
 }
 
 .atlas-orbit {
   position: absolute;
   inset-inline: 0;
-  /* 615px at the 1920 × 2564 Figma frame. Front depth adds about 90px. */
-  top: calc(23.986% - 17vw);
-  height: 34vw;
+  top: calc(44% - 14vw);
+  height: 28vw;
   touch-action: pan-y pinch-zoom;
-}
-
-.atlas-exhibition:has(.atlas-orbit:not([hidden])) > .shop-content-placeholder {
-  display: none;
 }
 
 .orbit-card {
   position: absolute;
-  inset: 50% auto auto 50.3%;
-  width: 15.625%;
+  inset: 50% auto auto 50.25%;
+  width: 12.5%;
   aspect-ratio: 300 / 350;
   padding: 0;
   border: 0;
-  border-radius: min(1.042vw, 20px);
+  border-radius: min(.84vw, 16px);
   background: transparent;
   touch-action: inherit;
-
 }
 
 .orbit-card-face {
-  display: block;
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   border-radius: inherit;
-  background: var(--color-asset-placeholder);
+  background: linear-gradient(145deg, rgb(23 23 23 / 79%), rgb(8 8 8 / 88%));
+  backdrop-filter: blur(3px);
+  color: var(--color-warm-ivory);
   pointer-events: none;
   transition: transform 300ms ease;
 }
 
-.orbit-card:is([data-hover], :focus-visible) .orbit-card-face {
+.orbit-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgb(245 243 238 / 31%);
+  background: linear-gradient(145deg, rgb(245 243 238 / 28%), transparent 46%, rgb(8 8 8 / 20%));
+  opacity: var(--orbit-light, .55);
+  box-shadow: inset 1px 1px 1px rgb(245 243 238 / 38%), inset -1px -1px 2px rgb(181 154 101 / 55%);
+}
+
+.atlas-orbit:not([data-wheel]) .orbit-card:is([data-hover], :focus-visible) .orbit-card-face {
   transform: scale(1.12);
 }
 
@@ -52,25 +64,25 @@
 
 .orbit-product { cursor: pointer; }
 
-.orbit-product .orbit-card-face { position: relative; overflow: hidden; }
-
 .orbit-product img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
 }
 
-.orbit-product .orbit-card-face:has(img)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(175deg, rgb(24 25 45 / 14%), transparent 58%);
+.orbit-new {
+  display: grid;
+  gap: .2em;
+  text-align: center;
+  font: 500 clamp(.5rem, 1.35vw, 1.6rem) / 1 var(--font-body);
+}
+
+.orbit-new strong {
+  font: 700 1.62em / 1 var(--font-display);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-card-face { transition: none; }
-  .orbit-card:is([data-hover], :focus-visible) .orbit-card-face { transform: none; }
+  .atlas-orbit:not([data-wheel]) .orbit-card:is([data-hover], :focus-visible) .orbit-card-face { transform: none; }
 }

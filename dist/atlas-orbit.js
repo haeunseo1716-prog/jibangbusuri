@@ -1,4 +1,5 @@
 const gallery = document.querySelector('.atlas-orbit')
+const exhibition = gallery.closest('.atlas-exhibition')
 const cards = [...gallery.querySelectorAll('.orbit-card')]
 const status = gallery.querySelector('#orbit-status')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -19,10 +20,11 @@ let focus
 let frameId
 let wakeId
 let previousTime
+let wheelVelocity = 0
 let listeners
 
 function draw() {
-  const radius = width * .32
+  const radius = width * .29
   const elevation = .12
   const camera = width * 1.65
   const depth = cards.map((card, index) => {
@@ -32,6 +34,8 @@ function draw() {
     const x = Math.sin(phase) * radius * scale
     const y = distance * elevation * scale
     card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`
+    const light = .59 - x / width * .8 - y / width * .8
+    card.style.setProperty('--orbit-light', light.toFixed(3))
     return { card, distance }
   })
 
@@ -47,18 +51,44 @@ function stop() {
   frameId = wakeId = previousTime = undefined
 }
 
+function endWheel() {
+  wheelVelocity = 0
+  gallery.removeAttribute('data-wheel')
+}
+
 function sync() {
   stop()
-  if (!visible || document.hidden || userPaused || hover || focus || pointer?.dragging || motion.matches) return
-
-  const remaining = manualUntil - performance.now()
-  if (remaining > 0) {
-    wakeId = setTimeout(sync, remaining)
+  if (!visible || document.hidden || pointer?.dragging || motion.matches) {
+    endWheel()
     return
   }
 
+  if (!wheelVelocity) {
+    if (userPaused || hover || focus) return
+    const remaining = manualUntil - performance.now()
+    if (remaining > 0) {
+      wakeId = setTimeout(sync, remaining)
+      return
+    }
+  }
+
   function rotate(time) {
-    if (previousTime !== undefined) angle = (angle + (time - previousTime) * speed) % turn
+    if (previousTime !== undefined) {
+      const elapsed = time - previousTime
+      if (wheelVelocity) {
+        const decay = Math.exp(-elapsed / 220)
+        angle = (angle + wheelVelocity * 220 * (1 - decay)) % turn
+        wheelVelocity *= decay
+        if (Math.abs(wheelVelocity) < speed * .4) {
+          draw()
+          endWheel()
+          sync()
+          return
+        }
+      } else {
+        angle = (angle + elapsed * speed) % turn
+      }
+    }
     previousTime = time
     draw()
     frameId = requestAnimationFrame(rotate)
@@ -67,6 +97,7 @@ function sync() {
 }
 
 function move(delta) {
+  endWheel()
   angle = (angle + delta) % turn
   manualUntil = performance.now() + manualDelay
   draw()
@@ -149,14 +180,36 @@ function activate() {
     cards[index].focus({ preventScroll: true })
   }, { signal })
 
-  gallery.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey || !event.cancelable) return
-    if (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
-    const delta = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX
+  exhibition.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey) return
+    const bounds = exhibition.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+    const overOrbit = ((x - .5025) / .43) ** 2 + ((y - .44) / .13) ** 2 <= 1
+    const overSphere = ((x - .5025) / .13) ** 2 + ((y - .61) / .10) ** 2 <= 1
+    if (!overOrbit && !overSphere) return
+
+    const horizontal = event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)
+    const delta = horizontal ? event.deltaX || event.deltaY : event.deltaY
     if (!delta) return
-    event.preventDefault()
+    if (horizontal && event.cancelable) event.preventDefault()
+    if (motion.matches) {
+      if (horizontal) move(Math.sign(delta) * step)
+      return
+    }
+
     const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1
-    move(motion.matches ? Math.sign(delta) * step : delta * units / width * 4)
+    const impulse = Math.max(-.008, Math.min(.008, delta * units / width * .04))
+    if (Math.sign(impulse) !== Math.sign(wheelVelocity)) wheelVelocity = 0
+    wheelVelocity = Math.max(-.012, Math.min(.012, wheelVelocity + impulse))
+    if (Math.abs(wheelVelocity) < speed * .4) {
+      endWheel()
+      return
+    }
+    const wasRunning = frameId !== undefined
+    manualUntil = performance.now() + manualDelay
+    gallery.setAttribute('data-wheel', '')
+    if (!wasRunning) sync()
   }, { passive: false, signal })
 
   gallery.addEventListener('pointerdown', event => {
@@ -204,6 +257,7 @@ function activate() {
     sizeObserver.disconnect()
     visibilityObserver.disconnect()
     stop()
+    endWheel()
     visible = false
     pointer = focus = undefined
     clearHover()
