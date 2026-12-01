@@ -181,20 +181,21 @@ function activate() {
   }, { signal })
 
   exhibition.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey) return
+    if (!event.cancelable || event.ctrlKey || event.metaKey) return
     const bounds = exhibition.getBoundingClientRect()
     const x = (event.clientX - bounds.left) / bounds.width
     const y = (event.clientY - bounds.top) / bounds.height
-    const overOrbit = ((x - .5025) / .43) ** 2 + ((y - .44) / .13) ** 2 <= 1
-    const overSphere = ((x - .5025) / .13) ** 2 + ((y - .61) / .10) ** 2 <= 1
-    if (!overOrbit && !overSphere) return
+    const overOrbit = ((x - .5025) / .43) ** 2 + ((y - .338) / .14) ** 2 <= 1
+    const overSphere = ((x - .5025) / .13) ** 2 + ((y - .545) / .108) ** 2 <= 1
+    const between = Math.abs(x - .5025) <= .13 && y >= .338 && y <= .545
+    if (!overOrbit && !overSphere && !between) return
 
     const horizontal = event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)
     const delta = horizontal ? event.deltaX || event.deltaY : event.deltaY
     if (!delta) return
-    if (horizontal && event.cancelable) event.preventDefault()
+    event.preventDefault()
     if (motion.matches) {
-      if (horizontal) move(Math.sign(delta) * step)
+      move(Math.sign(delta) * step)
       return
     }
 
