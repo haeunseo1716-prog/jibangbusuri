@@ -5,17 +5,21 @@ const neutral = { src: figure.getAttribute('src'), alt: figure.alt }
 const videoType = 'video/webm; codecs="vp9"'
 
 let selection
-let video
+let pending
+let visibleVideo
 
-function removeVideo() {
-  if (!video) return
-  const previous = video
-  video = undefined
-  previous.pause()
-  previous.removeAttribute('src')
-  previous.load()
-  previous.remove()
-  figure.hidden = false
+function release(player) {
+  if (!player) return
+  player.pause()
+  player.removeAttribute('src')
+  player.load()
+  player.remove()
+}
+
+function cancelPending() {
+  const previous = pending
+  pending = undefined
+  release(previous)
 }
 
 async function showStill(request) {
@@ -28,9 +32,12 @@ async function showStill(request) {
   }
 
   if (request !== selection) return
-  removeVideo()
   figure.src = still.src
   figure.alt = request.description
+  figure.hidden = false
+  const previous = visibleVideo
+  visibleVideo = undefined
+  release(previous)
 }
 
 function supportsTransparency(player) {
@@ -48,7 +55,8 @@ function supportsTransparency(player) {
 function selectPose(button) {
   const request = { button, description: `헤라클레스의 ${button.textContent.trim()} 자세` }
   selection = request
-  removeVideo()
+  cancelPending()
+  visibleVideo?.pause()
   for (const item of buttons) item.setAttribute('aria-pressed', String(item === button))
 
   const player = document.createElement('video')
@@ -64,27 +72,31 @@ function selectPose(button) {
   player.preload = 'none'
   player.hidden = true
   player.setAttribute('aria-label', request.description)
-  video = player
+  pending = player
 
   function fallback() {
-    if (video !== player || request !== selection) return
-    removeVideo()
+    if (request !== selection || (pending !== player && visibleVideo !== player)) return
+    if (pending === player) cancelPending()
     void showStill(request)
   }
 
   player.addEventListener('error', fallback, { once: true })
   player.addEventListener('playing', () => {
-    if (video !== player || request !== selection) return
+    if (request !== selection || pending !== player) return
     if (!supportsTransparency(player)) {
       fallback()
       return
     }
+
+    const previous = visibleVideo
+    pending = undefined
+    visibleVideo = player
     figure.hidden = true
     player.hidden = false
+    if (previous) previous.hidden = true
+    release(previous)
   }, { once: true })
 
-  figure.src = neutral.src
-  figure.alt = neutral.alt
   figure.after(player)
   player.src = `assets/main/poses/${button.dataset.pose}.webm`
   player.play().catch(fallback)
@@ -97,15 +109,20 @@ for (const button of buttons) {
 
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches && selection) {
-    removeVideo()
+    cancelPending()
+    visibleVideo?.pause()
     void showStill(selection)
   }
 })
 
 addEventListener('pagehide', () => {
   selection = undefined
-  removeVideo()
+  cancelPending()
+  const previous = visibleVideo
+  visibleVideo = undefined
+  release(previous)
   figure.src = neutral.src
   figure.alt = neutral.alt
+  figure.hidden = false
   for (const button of buttons) button.setAttribute('aria-pressed', 'false')
 })
