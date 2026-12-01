@@ -1,15 +1,15 @@
 .atlas-exhibition {
   isolation: isolate;
   overflow: clip;
-  aspect-ratio: 1920 / 2200;
+  aspect-ratio: 1920 / 2000;
 }
 
 .atlas-exhibition > .scene-layer {
-  height: 116.54545%; /* Figma image height: 2564 / 2200. */
+  height: 128.2%; /* Preserve the 2564px source layer. */
 }
 
 .atlas-figure {
-  top: -16.54545%; /* Figma Atlas offset: -364 / 2200. */
+  top: -28.2%; /* Crop 564px from the top at the reference width. */
   z-index: 10;
   pointer-events: none;
   transform: scale(.83);
@@ -19,9 +19,38 @@
 .atlas-orbit {
   position: absolute;
   inset-inline: 0;
-  top: calc(33.8% - 14vw);
+  top: calc(27.18% - 14vw);
   height: 28vw;
   touch-action: pan-y pinch-zoom;
+  pointer-events: none;
+}
+
+.atlas-orbit::before,
+.atlas-orbit::after {
+  content: "";
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: inherit;
+}
+
+.atlas-orbit::before {
+  inset: 0 7%;
+  clip-path: ellipse(50% 49%);
+}
+
+.atlas-orbit::after {
+  top: calc(50% + 8vw);
+  left: 37%;
+  width: 26%;
+  height: 27vw;
+  clip-path: ellipse(50% 50%);
+}
+
+.atlas-orbit[data-dragging]::before,
+.atlas-orbit[data-dragging]::after,
+.atlas-orbit[data-dragging] .orbit-card {
+  cursor: grabbing;
 }
 
 .orbit-card {
@@ -34,6 +63,10 @@
   border-radius: min(.84vw, 16px);
   background: transparent;
   touch-action: inherit;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
 }
 
 .orbit-card-face {
@@ -64,7 +97,7 @@
   box-shadow: inset 1px 1px 1px rgb(245 243 238 / 38%), inset -1px -1px 2px rgb(181 154 101 / 55%);
 }
 
-.atlas-orbit:not([data-wheel]) .orbit-card:is([data-hover], :focus-visible) .orbit-card-face {
+.atlas-orbit:not([data-dragging]) .orbit-card:is([data-hover], :focus-visible) .orbit-card-face {
   transform: scale(1.12);
 }
 
@@ -72,8 +105,6 @@
   outline: 2px solid var(--color-warm-ivory);
   outline-offset: 4px;
 }
-
-.orbit-product { cursor: pointer; }
 
 .orbit-product img {
   display: block;
@@ -95,6 +126,7 @@
 .orbit-product .orbit-card-face::after { z-index: 2; }
 
 .orbit-new {
+  position: relative;
   display: grid;
   gap: .2em;
   text-align: center;
@@ -105,7 +137,17 @@
   font: 700 1.62em / 1 var(--font-display);
 }
 
+.orbit-new[data-raster] > :is(span, strong) { color: transparent; }
+
+.orbit-new canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orbit-card-face { transition: none; }
-  .atlas-orbit:not([data-wheel]) .orbit-card:is([data-hover], :focus-visible) .orbit-card-face { transform: none; }
+  .atlas-orbit:not([data-dragging]) .orbit-card:is([data-hover], :focus-visible) .orbit-card-face { transform: none; }
 }

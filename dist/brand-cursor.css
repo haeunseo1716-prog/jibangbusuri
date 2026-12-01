@@ -1,0 +1,72 @@
+.brand-cursor {
+  position: fixed;
+  z-index: 30;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.brand-cursor[hidden] { display: none; }
+
+html[data-brand-cursor] body,
+html[data-brand-cursor] :is(a[href], button, [role="button"]) {
+  cursor: none;
+}
+
+.brand-cursor-ring,
+.brand-cursor-halo,
+.brand-cursor-wave {
+  position: absolute;
+  inset: 0 auto auto 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.brand-cursor-ring {
+  width: 18px;
+  height: 18px;
+  background:
+    repeating-conic-gradient(from 22.5deg, rgb(245 243 238 / 28%) 0deg 2deg, transparent 3deg 41deg, rgb(23 23 23 / 42%) 42deg 45deg),
+    conic-gradient(from 220deg, #171717, #b59a65 18%, #f5f3ee 31%, #b59a65 42%, #080808 62%, #b59a65 80%, #171717);
+  mask-image: radial-gradient(circle, transparent 53%, #000 56% 69%, transparent 72%);
+  transition: transform 150ms ease-out;
+}
+
+.brand-cursor-halo {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(181 154 101 / 76%);
+  opacity: 0;
+  transform: scale(.7);
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+  box-shadow: 0 0 0 1px rgb(8 8 8 / 35%);
+}
+
+.brand-cursor[data-interactive] .brand-cursor-ring { transform: scale(1.18); }
+.brand-cursor[data-interactive] .brand-cursor-halo { opacity: 1; transform: scale(1); }
+.brand-cursor[data-pressed] .brand-cursor-ring { transform: scale(.72); }
+
+.brand-cursor-wave {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgb(181 154 101 / 76%);
+  opacity: 0;
+}
+
+.brand-cursor-wave[data-playing] { animation: brand-cursor-pulse 300ms ease-out; }
+
+@keyframes brand-cursor-pulse {
+  from { opacity: .8; transform: scale(.72); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cursor-ring, .brand-cursor-halo { transition: none; }
+  .brand-cursor-wave[data-playing] { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .brand-cursor { display: none; }
+  html[data-brand-cursor] :is(body, a[href], button, [role="button"]) { cursor: revert; }
+}

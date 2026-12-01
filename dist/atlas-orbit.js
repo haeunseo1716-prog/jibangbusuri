@@ -1,12 +1,12 @@
 const gallery = document.querySelector('.atlas-orbit')
-const exhibition = gallery.closest('.atlas-exhibition')
 const cards = [...gallery.querySelectorAll('.orbit-card')]
+const faces = cards.map(card => card.querySelector('.orbit-card-face'))
+const labels = [...gallery.querySelectorAll('.orbit-new')]
 const status = gallery.querySelector('#orbit-status')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const turn = 2 * Math.PI
 const step = turn / cards.length
 const speed = turn / 90_000
-const manualDelay = 2000
 
 let angle = 0
 let width = 0
@@ -14,13 +14,11 @@ let visible = false
 let userPaused = false
 let pointer
 let suppressPointerClick = false
-let manualUntil = 0
 let hover
+let lastDragPoint
 let focus
 let frameId
-let wakeId
 let previousTime
-let wheelVelocity = 0
 let listeners
 
 function draw() {
@@ -35,7 +33,7 @@ function draw() {
     const y = distance * elevation * scale
     card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`
     const light = .59 - x / width * .8 - y / width * .8
-    card.style.setProperty('--orbit-light', light.toFixed(3))
+    faces[index].style.setProperty('--orbit-light', light.toFixed(3))
     return { card, distance }
   })
 
@@ -45,63 +43,48 @@ function draw() {
   })
 }
 
-function stop() {
-  cancelAnimationFrame(frameId)
-  clearTimeout(wakeId)
-  frameId = wakeId = previousTime = undefined
+// Keep the glyph texture stable while the card is translated and scaled.
+function rasterizeLabels() {
+  const density = Math.min(4, Math.max(2, Math.ceil(devicePixelRatio * 1.5)))
+  for (const label of labels) {
+    const canvas = label.querySelector('canvas') || document.createElement('canvas')
+    const rows = [...label.querySelectorAll('span, strong')]
+    canvas.width = Math.ceil(label.offsetWidth * density)
+    canvas.height = Math.ceil(label.offsetHeight * density)
+    const ctx = canvas.getContext('2d')
+    if (!ctx || !canvas.width || !canvas.height) continue
+    ctx.scale(density, density)
+    ctx.textAlign = 'center'
+    for (const row of rows) {
+      const style = getComputedStyle(row)
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+      const metrics = ctx.measureText(row.textContent)
+      const baseline = row.offsetTop + (row.offsetHeight + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2
+      ctx.fillStyle = getComputedStyle(label).color
+      ctx.fillText(row.textContent, label.offsetWidth / 2, baseline)
+    }
+    canvas.setAttribute('aria-hidden', 'true')
+    if (!canvas.parentElement) label.append(canvas)
+    label.setAttribute('data-raster', '')
+  }
 }
 
-function endWheel() {
-  wheelVelocity = 0
-  gallery.removeAttribute('data-wheel')
+function stop() {
+  cancelAnimationFrame(frameId)
+  frameId = previousTime = undefined
 }
 
 function sync() {
   stop()
-  if (!visible || document.hidden || pointer?.dragging || motion.matches) {
-    endWheel()
-    return
-  }
-
-  if (!wheelVelocity) {
-    if (userPaused || hover || focus) return
-    const remaining = manualUntil - performance.now()
-    if (remaining > 0) {
-      wakeId = setTimeout(sync, remaining)
-      return
-    }
-  }
+  if (!visible || document.hidden || pointer?.dragging || motion.matches || userPaused || hover || focus) return
 
   function rotate(time) {
-    if (previousTime !== undefined) {
-      const elapsed = time - previousTime
-      if (wheelVelocity) {
-        const decay = Math.exp(-elapsed / 220)
-        angle = (angle + wheelVelocity * 220 * (1 - decay)) % turn
-        wheelVelocity *= decay
-        if (Math.abs(wheelVelocity) < speed * .4) {
-          draw()
-          endWheel()
-          sync()
-          return
-        }
-      } else {
-        angle = (angle + elapsed * speed) % turn
-      }
-    }
+    if (previousTime !== undefined) angle = (angle + (time - previousTime) * speed) % turn
     previousTime = time
     draw()
     frameId = requestAnimationFrame(rotate)
   }
   frameId = requestAnimationFrame(rotate)
-}
-
-function move(delta) {
-  endWheel()
-  angle = (angle + delta) % turn
-  manualUntil = performance.now() + manualDelay
-  draw()
-  sync()
 }
 
 function activate() {
@@ -110,10 +93,14 @@ function activate() {
   gallery.hidden = false
   width = gallery.clientWidth
   draw()
+  document.fonts.ready.then(() => {
+    if (!signal.aborted) rasterizeLabels()
+  })
 
   const sizeObserver = new ResizeObserver(([entry]) => {
     width = entry.contentRect.width
     draw()
+    rasterizeLabels()
   })
   sizeObserver.observe(gallery)
 
@@ -130,7 +117,7 @@ function activate() {
 
   cards.forEach((card, index) => {
     card.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse' || pointer) return
+      if (event.pointerType !== 'mouse' || pointer || lastDragPoint) return
       clearHover()
       hover = card
       card.setAttribute('data-hover', '')
@@ -176,75 +163,61 @@ function activate() {
     const front = Math.round(-angle / step)
     const index = ((current < 0 ? front : current) + direction + cards.length * 2) % cards.length
     angle = -index * step
-    move(0)
+    draw()
     cards[index].focus({ preventScroll: true })
   }, { signal })
 
-  exhibition.addEventListener('wheel', event => {
-    if (!event.cancelable || event.ctrlKey || event.metaKey) return
-    const bounds = exhibition.getBoundingClientRect()
-    const x = (event.clientX - bounds.left) / bounds.width
-    const y = (event.clientY - bounds.top) / bounds.height
-    const overOrbit = ((x - .5025) / .43) ** 2 + ((y - .338) / .14) ** 2 <= 1
-    const overSphere = ((x - .5025) / .13) ** 2 + ((y - .545) / .108) ** 2 <= 1
-    const between = Math.abs(x - .5025) <= .13 && y >= .338 && y <= .545
-    if (!overOrbit && !overSphere && !between) return
-
-    const horizontal = event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)
-    const delta = horizontal ? event.deltaX || event.deltaY : event.deltaY
-    if (!delta) return
-    event.preventDefault()
-    if (motion.matches) {
-      move(Math.sign(delta) * step)
-      return
-    }
-
-    const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1
-    const impulse = Math.max(-.008, Math.min(.008, delta * units / width * .04))
-    if (Math.sign(impulse) !== Math.sign(wheelVelocity)) wheelVelocity = 0
-    wheelVelocity = Math.max(-.012, Math.min(.012, wheelVelocity + impulse))
-    if (Math.abs(wheelVelocity) < speed * .4) {
-      endWheel()
-      return
-    }
-    const wasRunning = frameId !== undefined
-    manualUntil = performance.now() + manualDelay
-    gallery.setAttribute('data-wheel', '')
-    if (!wasRunning) sync()
-  }, { passive: false, signal })
+  gallery.addEventListener('dragstart', event => event.preventDefault(), { signal })
 
   gallery.addEventListener('pointerdown', event => {
-    if (!event.isPrimary) return
+    if (!event.isPrimary || event.button !== 0) return
     suppressPointerClick = false
-    if (event.pointerType !== 'touch') return
-    clearHover()
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.clientX }
+    const card = event.target.closest('.orbit-card')
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, card }
   }, { signal })
 
-  gallery.addEventListener('pointermove', event => {
+  window.addEventListener('pointermove', event => {
+    if (lastDragPoint &&
+        (Math.abs(event.clientX - lastDragPoint.x) > 2 || Math.abs(event.clientY - lastDragPoint.y) > 2)) {
+      lastDragPoint = undefined
+      const card = document.elementFromPoint(event.clientX, event.clientY)?.closest('.orbit-card')
+      if (!pointer && event.pointerType === 'mouse' && gallery.contains(card)) {
+        hover = card
+        card.setAttribute('data-hover', '')
+        sync()
+      }
+    }
     if (pointer?.id !== event.pointerId) return
+
     const delta = event.clientX - pointer.x
     if (!pointer.dragging) {
-      if (Math.abs(delta) < 8 || Math.abs(delta) <= Math.abs(event.clientY - pointer.y)) return
+      if (Math.abs(delta) < 6 || Math.abs(delta) <= Math.abs(event.clientY - pointer.y)) return
       pointer.dragging = true
       suppressPointerClick = true
+      clearHover()
+      if (pointer.card && document.activeElement === pointer.card && !pointer.card.matches(':focus-visible')) pointer.card.blur()
       gallery.setPointerCapture(event.pointerId)
+      gallery.setAttribute('data-dragging', '')
+      sync()
     }
-    if (motion.matches && Math.abs(event.clientX - pointer.start) < 32) return
+    if (motion.matches && Math.abs(delta) < 24) return
     pointer.x = event.clientX
-    pointer.start = event.clientX
-    move(motion.matches ? Math.sign(delta) * step : delta / width * 4)
+    angle = (angle + (motion.matches ? Math.sign(delta) * step : delta / width * 4)) % turn
+    draw()
   }, { signal })
 
   function finishDrag(event) {
     if (pointer?.id !== event.pointerId) return
-    if (pointer.dragging) manualUntil = performance.now() + manualDelay
+    if (pointer.dragging && event.pointerType === 'mouse') {
+      lastDragPoint = { x: event.clientX, y: event.clientY }
+    }
     pointer = undefined
+    gallery.removeAttribute('data-dragging')
     sync()
   }
 
   for (const type of ['pointerup', 'pointercancel']) {
-    gallery.addEventListener(type, finishDrag, { signal })
+    window.addEventListener(type, finishDrag, { signal })
   }
   gallery.addEventListener('lostpointercapture', event => {
     if (event.target === gallery) finishDrag(event)
@@ -258,9 +231,9 @@ function activate() {
     sizeObserver.disconnect()
     visibilityObserver.disconnect()
     stop()
-    endWheel()
     visible = false
-    pointer = focus = undefined
+    pointer = focus = lastDragPoint = undefined
+    gallery.removeAttribute('data-dragging')
     clearHover()
   }, { once: true, signal })
 }
