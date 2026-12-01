@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SHOP | JIBANG BUSURI — BEYOND LIMITS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="structure.css">
+  <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body class="visual-page">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header>
-    <a href="index.html">지방부수리</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">지방부수리</a>
     <nav aria-label="주 메뉴">
       <ul>
         <li><a href="about.html">ABOUT</a></li>
@@ -19,16 +22,15 @@
         <li><a href="shop.html" aria-current="page">SHOP</a></li>
       </ul>
     </nav>
+    <span class="header-search" aria-hidden="true"></span>
   </header>
   <main id="main" tabindex="-1">
-    <h1>SHOP</h1>
-    <section aria-labelledby="exhibition-title">
-      <h2 id="exhibition-title">아틀라스 전시 영역</h2>
-      <div class="placeholder exhibition" aria-hidden="true">
-        <div class="shop-content-placeholder"></div>
-      </div>
+    <h1 class="visually-hidden">SHOP</h1>
+    <section class="exhibition" aria-labelledby="exhibition-title">
+      <h2 id="exhibition-title" class="visually-hidden">아틀라스 전시 영역</h2>
+      <div class="shop-content-placeholder" aria-hidden="true"></div>
     </section>
-    <section aria-labelledby="shop-content-title">
+    <section class="review-content" aria-labelledby="shop-content-title">
       <h2 id="shop-content-title">SHOP 콘텐츠 영역</h2>
     </section>
   </main>
