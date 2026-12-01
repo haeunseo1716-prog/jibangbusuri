@@ -241,7 +241,7 @@ body:not(.visual-page) .site-header { padding-inline-end: max(40px, 2.083vw); }
 
 .pose-label {
   display: block;
-  transform: translateY(-.025em);
+  transform: translateY(.1em);
 }
 
 .pose-list button:enabled { cursor: pointer; }
