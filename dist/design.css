@@ -252,4 +252,13 @@ body:not(.visual-page) .site-header { padding-inline-end: max(40px, 2.083vw); }
   outline-offset: 3px;
 }
 
-.pose-video { pointer-events: none; }
+.pose-color-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.pose-video {
+  pointer-events: none;
+  filter: url("#pose-color-match");
+}
