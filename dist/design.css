@@ -196,3 +196,24 @@ body {
 @media (max-width: 1100px) {
   .site-header nav ul { column-gap: clamp(.5rem, 2vw, 2rem); }
 }
+
+.pose-list button {
+  width: 100%;
+  min-height: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.pose-list button:enabled { cursor: pointer; }
+
+.pose-list button:focus-visible,
+.pose-list button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pose-video { pointer-events: none; }
