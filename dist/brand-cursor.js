@@ -23,7 +23,7 @@ function updateCursor(event) {
   const target = event.target
   if (event.pointerType !== 'mouse' || !cursorDevice.matches || cursorContrast.matches ||
       !(target instanceof Element) ||
-      target.closest('.atlas-orbit, input, textarea, select, [contenteditable], iframe')) {
+      target.closest('.atlas-orbit, .story-videos a, input, textarea, select, [contenteditable], iframe')) {
     hideCursor()
     return
   }

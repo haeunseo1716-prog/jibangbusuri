@@ -6,6 +6,14 @@ const revealDuration = 320
 let revealFrame
 let scrollFrame
 
+const revealHeader = document.querySelector('.site-header')
+function fitSceneBelowHeader() {
+  revealHero.parentElement.style.setProperty('--hero-header-height', `${revealHeader.offsetHeight}px`)
+}
+
+fitSceneBelowHeader()
+new ResizeObserver(fitSceneBelowHeader).observe(revealHeader)
+
 function easeInOut(progress) {
   return progress * progress * (3 - 2 * progress)
 }

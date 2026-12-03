@@ -12,16 +12,27 @@
   position: relative;
   height: calc(8000 * var(--u));
   overflow: clip;
+  isolation: isolate;
   color: var(--color-warm-ivory);
-  background: radial-gradient(50% 50% at center, rgb(8 8 8 / 0%), #000)
-    top / 100% calc(6000 * var(--u)) no-repeat var(--color-dark-background);
+  background: var(--color-dark-background);
+}
+
+.about-fabric {
+  z-index: -1;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -3%;
+  width: 144%;
+  height: 100%;
+  transform: translateY(var(--fabric-shift, 0px));
+  will-change: transform;
+  pointer-events: none;
 }
 
 .about-intro h1,
 .about-intro-copy,
 .about-labor,
-.about-art,
-.about-labor::after,
+.about-statue,
 .about-labor-text {
   position: absolute;
 }
@@ -79,22 +90,30 @@
   isolation: isolate;
 }
 
-.about-art {
+.about-art-effects { position: absolute; }
+
+.about-statue {
+  filter: brightness(var(--scene-light, 1));
+  transform: translateY(var(--scene-shift, 0px)) scale(var(--scene-scale, 1));
+  transform-origin: 50% 72%;
   inset-block-start: 0;
   inset-inline-start: calc(var(--art-x) * var(--u));
   width: calc(1200 * var(--u));
   height: calc(1603 * var(--u));
-  object-fit: contain;
 }
 
-.about-labor::after {
-  content: "";
-  inset-inline-start: calc(var(--fade-x, 0) * var(--u));
+.about-art {
+  display: block;
   width: 100%;
-  top: calc(var(--fade-y) * var(--u));
-  height: calc(500 * var(--u));
-  background: linear-gradient(0deg, #080808, rgb(8 8 8 / 0%));
-  pointer-events: none;
+  height: 100%;
+  object-fit: contain;
+  filter: url("#sculpture-shade");
+  mask-image: linear-gradient(to bottom, #000 77%, rgb(0 0 0 / 94%) 91%, rgb(0 0 0 / 72%) 100%);
+}
+
+.about-perseverance .about-art {
+  filter: url("#sculpture-blue-cleanup") url("#sculpture-shade");
+  mask-image: none;
 }
 
 .about-labor-text {
@@ -139,8 +158,6 @@
 .about-challenge {
   --scene-y: 2267;
   --art-x: -240;
-  --fade-y: 978;
-  --fade-x: -126;
   --label-y: 230;
   --copy-width: 488;
   --copy-height: 374;
@@ -149,7 +166,6 @@
 .about-perseverance {
   --scene-y: 4332;
   --art-x: 852;
-  --fade-y: 1068;
   --label-y: 260;
   --copy-width: 497;
   --copy-height: 340;
@@ -164,16 +180,42 @@
 .about-transcendence {
   --scene-y: 6397;
   --art-x: -240;
-  --fade-y: 1080;
   --label-y: 100;
   --copy-width: 471;
   --copy-height: 374;
 }
 
+.about-hold-hint {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  pointer-events: none;
+  padding: .45rem .75rem;
+  border-radius: 100px;
+  color: var(--color-warm-ivory);
+  background: rgb(23 23 23 / 94%);
+  font: 600 .8125rem/1.2 var(--font-body);
+  transition: background-color 120ms ease, color 120ms ease;
+  white-space: nowrap;
+}
+
+.about-hold-hint[data-held] {
+  color: var(--color-dark-surface);
+  background: var(--color-warm-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fabric { transform: none; will-change: auto; }
+
+  .about-statue {
+    filter: none;
+    transform: none;
+  }
+}
+
 @media (max-width: 1100px) {
   .about-frame {
     height: auto;
-    background-size: 100% 85%;
     padding: clamp(7rem, 20vw, 11rem) 0 5rem;
   }
 
@@ -216,13 +258,13 @@
     margin: 0 auto 3.5rem;
   }
 
-  .about-art {
+  .about-statue {
     position: static;
     width: 100%;
     height: auto;
   }
 
-  .about-labor::after { content: none; }
+  .about-art { height: auto; }
 
   .about-labor .about-labor-text {
     text-align: start;

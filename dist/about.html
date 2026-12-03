@@ -9,10 +9,9 @@
   <link rel="stylesheet" href="first-paint-fonts.css">
   <link rel="stylesheet" href="site-dropdown.css">
   <script src="site-dropdown.js" defer></script>
-  <link rel="stylesheet" href="brand-cursor.css">
   <link rel="stylesheet" href="about.css">
+  <script src="about-fabric.js" defer></script>
   <script src="about-scroll.js" defer></script>
-  <script src="brand-cursor.js" defer></script>
 </head>
 <body class="design-shell visual-page about-page">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -29,8 +28,31 @@
     </nav>
     <span class="header-search" aria-hidden="true"></span>
   </header>
+  <svg class="about-art-effects" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="sculpture-shade" x="0" y="0" width="100%" height="100%"
+      primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feImage href="assets/about/sculpture-shade.svg" x="0" y="0" width="1" height="1"
+        preserveAspectRatio="none" result="shade" />
+      <feComposite in="SourceGraphic" in2="shade" operator="arithmetic" k1="1" />
+    </filter>
+    <filter id="sculpture-blue-cleanup" x="0" y="0" width="100%" height="100%"
+      primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        -.5 -.5 1 0 0"/>
+      <feComponentTransfer result="blue">
+        <feFuncA type="linear" slope="12.75" intercept="-.75"/>
+      </feComponentTransfer>
+      <feFlood x=".52" y=".78" width=".21" height=".07" result="hoof-area"/>
+      <feComposite in="blue" in2="hoof-area" operator="in" result="spill"/>
+      <feComposite in="SourceGraphic" in2="spill" operator="out"/>
+    </filter>
+  </svg>
   <main id="main" tabindex="-1">
     <div class="about-frame">
+      <img class="about-fabric" width="4500" height="8000" alt="" decoding="async">
       <div class="about-intro">
         <h1 id="brand-introduction" lang="en">FROM MORTAL TO IMMORTAL</h1>
         <div class="about-intro-copy">
@@ -42,7 +64,9 @@
       </div>
 
       <section class="about-labor about-challenge" aria-labelledby="challenge">
-        <img class="about-art" src="assets/about/challenge.png" width="2480" height="3312" alt="" decoding="async">
+        <div class="about-statue">
+          <img class="about-art" src="assets/about/challenge.png" width="2480" height="3312" alt="" decoding="async">
+        </div>
         <div class="about-labor-text">
           <p class="about-labor-label" lang="en">LABOR I. THE NEMEAN LION</p>
           <h2 id="challenge" lang="en">CHALLENGE</h2>
@@ -56,7 +80,9 @@
       </section>
 
       <section class="about-labor about-perseverance" aria-labelledby="perseverance">
-        <img class="about-art" src="assets/about/perseverance.png" width="2480" height="3312" alt="" loading="lazy" decoding="async">
+        <div class="about-statue">
+          <img class="about-art" src="assets/about/perseverance.png" width="2480" height="3312" alt="" loading="lazy" decoding="async">
+        </div>
         <div class="about-labor-text">
           <p class="about-labor-label" lang="en">LABOR III. THE CERYNEIAN HIND</p>
           <h2 id="perseverance" lang="en">PERSEVERANCE</h2>
@@ -69,7 +95,9 @@
       </section>
 
       <section class="about-labor about-transcendence" aria-labelledby="transcendence">
-        <img class="about-art" src="assets/about/transcendence.png" width="2480" height="3312" alt="" loading="lazy" decoding="async">
+        <div class="about-statue">
+          <img class="about-art" src="assets/about/transcendence.png" width="2480" height="3312" alt="" loading="lazy" decoding="async">
+        </div>
         <div class="about-labor-text">
           <p class="about-labor-label" lang="en">LABOR XII. CERBERUS</p>
           <h2 id="transcendence" lang="en">TRANSCENDENCE</h2>
@@ -83,6 +111,7 @@
       </section>
     </div>
   </main>
+  <div class="about-hold-hint" aria-hidden="true" hidden>잠시 멈추기</div>
   <footer>
     <p>본 웹사이트는 디자인 포트폴리오를 위한 리디자인 프로젝트입니다.</p>
   </footer>
