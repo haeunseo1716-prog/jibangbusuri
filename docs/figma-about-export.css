@@ -1,0 +1,1075 @@
+/* ABOUT */
+
+position: relative;
+width: 1920px;
+height: 8000px;
+
+background: #FFFFFF;
+
+
+/* 핵심가치 */
+
+position: absolute;
+width: 1920px;
+height: 8000px;
+left: 0px;
+top: 0px;
+
+/* Dark Background
+
+어두운 메인 배경
+
+몰입형 인터랙션 섹션, 대형 타이포그래피, 푸터
+*/
+background: #080808;
+
+
+/* 그라디언트 */
+
+position: absolute;
+width: 1920px;
+height: 6000px;
+left: 0px;
+top: 0px;
+
+background: radial-gradient(50% 50% at 50% 50%, rgba(8, 8, 8, 0) 0%, #000000 100%);
+
+
+/* 메뉴바 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 15px 40px;
+gap: 231px;
+
+position: absolute;
+width: 1920px;
+height: 50px;
+left: calc(50% - 1920px/2);
+top: 0px;
+
+background: rgba(181, 154, 101, 0.7);
+
+
+/* 로고 */
+
+width: 76.05px;
+height: 24px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.96%;
+right: 96.27%;
+top: 26.76%;
+bottom: 42.84%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.44%;
+right: 94.71%;
+top: 26.91%;
+bottom: 43.04%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.25%;
+right: 93.96%;
+top: 26%;
+bottom: 41.91%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.66%;
+right: 94.29%;
+top: 40.69%;
+bottom: 59.22%;
+
+background: rgba(189, 39, 38, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.64%;
+right: 95.58%;
+top: 27.12%;
+bottom: 42.84%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.12%;
+right: 97.3%;
+top: 27.54%;
+bottom: 42%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.64%;
+right: 96.99%;
+top: 27.08%;
+bottom: 42.86%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 3.37%;
+right: 96.25%;
+top: 58.89%;
+bottom: 26.49%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.79%;
+right: 94.82%;
+top: 58.91%;
+bottom: 26.5%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.08%;
+right: 95.54%;
+top: 58.65%;
+bottom: 26.17%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.46%;
+right: 95.17%;
+top: 58.98%;
+bottom: 26.16%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.45%;
+right: 96.6%;
+top: 64.48%;
+bottom: 31.54%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 3.75%;
+right: 95.88%;
+top: 58.98%;
+bottom: 26.15%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.55%;
+right: 94.26%;
+top: 58.97%;
+bottom: 26.02%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.28%;
+right: 97.53%;
+top: 58.96%;
+bottom: 26%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.15%;
+right: 94.66%;
+top: 59.05%;
+bottom: 26.5%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.71%;
+right: 94.13%;
+top: 60.52%;
+bottom: 27.38%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.14%;
+right: 97.69%;
+top: 60.52%;
+bottom: 27.35%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.32%;
+right: 94.44%;
+top: 64.48%;
+bottom: 31.56%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.08%;
+right: 97.84%;
+top: 64.48%;
+bottom: 31.53%;
+
+background: rgba(36, 77, 150, 0.988235);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.17%;
+right: 95.58%;
+top: 56.25%;
+bottom: 42.86%;
+
+background: rgba(189, 39, 38, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.93%;
+right: 94.83%;
+top: 56.85%;
+bottom: 42.86%;
+
+background: rgba(189, 39, 38, 0.960784);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.44%;
+right: 95.34%;
+top: 56.49%;
+bottom: 42.86%;
+
+background: rgba(189, 39, 38, 0.960784);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.01%;
+right: 95.88%;
+top: 58.96%;
+bottom: 40.62%;
+
+background: rgba(6, 74, 139, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 5.62%;
+right: 94.26%;
+top: 58.82%;
+bottom: 40.8%;
+
+background: rgba(6, 74, 139, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 2.35%;
+right: 97.54%;
+top: 58.81%;
+bottom: 40.91%;
+
+background: rgba(6, 74, 139, 0.960784);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.73%;
+right: 96.26%;
+top: 67.72%;
+bottom: 29.82%;
+
+background: rgba(36, 77, 150, 0.0196078);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.64%;
+right: 96.15%;
+top: 56.65%;
+bottom: 42.98%;
+
+background: rgba(189, 39, 38, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.72%;
+right: 95.17%;
+top: 59.09%;
+bottom: 40.2%;
+
+background: rgba(6, 74, 139, 0.964706);
+
+
+/* GNB */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 200px;
+
+width: 1175px;
+height: 19px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* ABOUT */
+
+width: 56px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Dark Background */
+color: #080808;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* LOCATIONS */
+
+width: 92px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* TRAINING */
+
+width: 77px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* MEMBERSHIP */
+
+width: 105px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* SHOP */
+
+width: 45px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* 검색 아이콘 */
+
+width: 24px;
+height: 24px;
+
+/* Warm Ivory
+
+밝은 메인 배경 및 텍스트
+
+브랜드 소개, 시설·지점 정보, 밝은 섹션, 어두운 배경 위 텍스트
+*/
+border: 2px solid #F5F3EE;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* 신과 인간 사이에서 태어난 헤라클레스.   그는 열두 개의 과업을 마주했고,  여정 끝에 신의 반열에 올랐습니다.   지방부수리는 수천 년에 걸쳐 전해 내려온 그의 이야기에서  우리가 지향하는 정신을 발견했습니다.   이 이야기는 네메아의 숲에서 시작됩니다. */
+
+position: absolute;
+width: 711px;
+height: 405px;
+left: 605px;
+top: 1162px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 400;
+font-size: 32px;
+line-height: 140%;
+/* 또는 45px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: -0.025em;
+
+color: #FFFFFF;
+
+
+
+/* FROM MORTAL TO IMMORTAL */
+
+position: absolute;
+width: 1214px;
+height: 96px;
+left: calc(50% - 1214px/2);
+top: 1050px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 80px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 96px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Antique Gold */
+color: #B59A65;
+
+
+
+/* Group 3 */
+
+position: absolute;
+width: 2034px;
+height: 1603px;
+left: -240px;
+top: 2267px;
+
+
+
+/* 용기 */
+
+position: absolute;
+width: 2034px;
+height: 1603px;
+left: -240px;
+top: 2267px;
+
+
+
+/* 용기-에셋 1 */
+
+position: absolute;
+width: 1200px;
+height: 1603px;
+left: -240px;
+top: 2267px;
+
+background: url(용기-에셋.png);
+
+
+/* 그라디언트 */
+
+position: absolute;
+width: 1920px;
+height: 500px;
+left: calc(50% - 1920px/2 - 126px);
+top: 3245px;
+
+background: linear-gradient(0deg, #080808 0%, rgba(8, 8, 8, 0) 100%);
+
+
+/* Frame 3 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+padding: 0px;
+gap: 20px;
+
+position: absolute;
+width: 488px;
+height: 468px;
+left: 1232px;
+top: 2497px;
+
+
+
+/* Frame 2 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+padding: 0px;
+gap: 4px;
+
+width: 252px;
+height: 74px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* LABOR I. THE NEMEAN LION */
+
+width: 252px;
+height: 22px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 140%;
+/* 또는 22px */
+display: flex;
+align-items: center;
+text-align: right;
+letter-spacing: -0.025em;
+
+/* Secondary Gray */
+color: #A3A3A3;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* CHALLENGE */
+
+width: 252px;
+height: 48px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 40px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 48px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Antique Gold */
+color: #B59A65;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* 네메아의 숲에는 어떤 무기로도 상처 입힐 수 없는 사자가 살고 있었습니다. 화살도 칼날도 소용이 없었지만 헤라클레스는 물러서지 않고 맨손으로 사자와 맞섰습니다. 지방부수리 역시 아직 누구도 닿지 못한 곳을 꿈꿉니다. 대한민국의 탑을 향한 첫걸음에는 불가능에 맞서는 용기가 있습니다. */
+
+width: 488px;
+height: 374px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 140%;
+/* 또는 34px */
+display: flex;
+align-items: center;
+text-align: right;
+letter-spacing: -0.025em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Group 2 */
+
+position: absolute;
+width: 2160px;
+height: 1603px;
+left: -240px;
+top: 6397px;
+
+
+
+/* 초월 */
+
+position: absolute;
+width: 2160px;
+height: 1603px;
+left: -240px;
+top: 6397px;
+
+
+
+/* 초월-에셋 1 */
+
+position: absolute;
+width: 1200px;
+height: 1603px;
+left: -240px;
+bottom: 0px;
+
+background: url(초월-에셋.png);
+
+
+/* 그라디언트 */
+
+position: absolute;
+width: 1920px;
+height: 500px;
+left: 0px;
+bottom: 23px;
+
+background: linear-gradient(0deg, #080808 0%, rgba(8, 8, 8, 0) 100%);
+
+
+/* Frame 7 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+padding: 0px;
+gap: 20px;
+
+position: absolute;
+width: 471px;
+height: 468px;
+left: 1249px;
+top: 6497px;
+
+
+
+/* Frame 6 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+padding: 0px;
+gap: 4px;
+
+width: 369px;
+height: 74px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* LABOR XII. CERBERUS */
+
+width: 369px;
+height: 22px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 140%;
+/* 또는 22px */
+display: flex;
+align-items: center;
+text-align: right;
+letter-spacing: -0.025em;
+
+/* Secondary Gray */
+color: #A3A3A3;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* TRANSCENDENCE */
+
+width: 369px;
+height: 48px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 40px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 48px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Antique Gold */
+color: #B59A65;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* 헤라클레스에게 주어진 마지막 과업. 살아 있는 인간에게 허락되지 않은 세계에서 죽음의 수문장 케르베로스를 데려오는 일이었습니다. 헤라클레스는 죽음의 경계를 넘어 케르베로스를 맨손으로 제압하고 다시 인간의 세계로 돌아왔습니다. 지방부수리 또한 불가능이라 여겨지는 한계를 넘어 아직 누구도 이루지 못한 것을 이루겠습니다. */
+
+width: 471px;
+height: 374px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 140%;
+/* 또는 34px */
+display: flex;
+align-items: center;
+text-align: right;
+letter-spacing: -0.025em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Group 1 */
+
+position: absolute;
+width: 2052px;
+height: 1603px;
+left: 0px;
+top: 4332px;
+
+
+
+/* 인내 */
+
+position: absolute;
+width: 2052px;
+height: 1603px;
+left: 0px;
+top: 4332px;
+
+
+
+/* 인내-에셋 1 */
+
+position: absolute;
+width: 1200px;
+height: 1603px;
+left: 852px;
+top: 4332px;
+
+background: url(인내-에셋.png);
+
+
+/* 그라디언트 */
+
+position: absolute;
+width: 1920px;
+height: 500px;
+left: 0px;
+top: 5400px;
+
+background: linear-gradient(0deg, #080808 0%, rgba(8, 8, 8, 0) 100%);
+
+
+/* Frame 5 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 20px;
+
+position: absolute;
+width: 497px;
+height: 434px;
+left: 200px;
+top: 4592px;
+
+
+
+/* Frame 4 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 4px;
+
+width: 316px;
+height: 74px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* LABOR III. THE CERYNEIAN HIND */
+
+width: 316px;
+height: 22px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 140%;
+/* 또는 22px */
+display: flex;
+align-items: center;
+letter-spacing: -0.025em;
+
+/* Secondary Gray */
+color: #A3A3A3;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* PERSEVERANCE */
+
+width: 316px;
+height: 48px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 40px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 48px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Antique Gold */
+color: #B59A65;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* 황금빛 뿔을 가진 신성한 암사슴. 헤라클레스의 세 번째 과업은 누구도 따라잡기 어려운 암사슴을 붙잡는 일이었습니다. 산을 넘고 강을 건너며 네 번의 계절이 지나는 동안에도 그의 발걸음은 멈추지 않았습니다. 지방부수리는 목표에 닿기까지 포기하지 않고 나아가는 시간의 가치를 믿습니다. */
+
+width: 497px;
+height: 340px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 140%;
+/* 또는 34px */
+display: flex;
+align-items: center;
+letter-spacing: -0.025em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;

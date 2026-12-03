@@ -5,7 +5,6 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: system-ui, sans-serif;
 }
 
 header, main, footer {
@@ -24,8 +23,6 @@ nav ul {
   padding: 0;
   list-style: none;
 }
-
-[aria-current="page"] { font-weight: bold; }
 
 .placeholder {
   width: 100%;

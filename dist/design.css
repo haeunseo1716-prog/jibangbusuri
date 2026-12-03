@@ -65,17 +65,22 @@ body {
 .skip-link:focus { clip-path: none; }
 
 .site-header {
+  --header-opacity: 70%;
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 64px;
-  padding: 20px clamp(1rem, calc(100vw / 48), 40px);
+  min-height: 50px;
+  padding: 15px clamp(1rem, calc(100vw / 48), 40px);
   border: 0;
-  background: rgb(181 154 101 / 70%);
+  background: rgb(181 154 101 / var(--header-opacity));
   color: var(--color-warm-ivory);
+}
+
+@media (min-width: 720px) {
+  .site-header { height: 50px; }
 }
 
 .visual-page .site-header {
@@ -95,25 +100,23 @@ body {
 }
 
 .site-header nav ul {
+  align-items: center;
   justify-content: center;
   gap: .5rem clamp(.75rem, 10.42vw, 200px);
   margin: 0;
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: .02em;
   text-align: center;
-}
-
-.site-header nav [aria-current="page"] {
-  color: var(--color-dark-background);
-  font-weight: inherit;
+  text-rendering: geometricPrecision;
 }
 
 .brand {
   display: grid;
   place-items: center;
-  flex: 0 0 76.05133px;
+  flex: 0 0 76.05px;
   height: 24px;
 }
 
@@ -155,7 +158,7 @@ body {
   color: var(--color-warm-ivory);
 }
 
-.design-shell main { min-height: max(0px, calc(56.25vw - 64px)); }
+.design-shell main { min-height: max(0px, calc(56.25vw - 50px)); }
 
 .design-shell footer {
   background: var(--color-warm-ivory);
@@ -195,17 +198,19 @@ body {
 }
 
 .hero-title {
-  top: max(72px, 6.667%);
-  left: 3.333%;
+  top: max(72px, 2.5%);
+  left: 3.33333%;
+  width: 93.33333%;
+  text-align: center;
   color: var(--color-antique-gold);
-  font-size: clamp(2.25rem, calc(100vw * 112 / 1920), 7rem);
+  font-size: clamp(1.75rem, calc(100vw * 200 / 1920), 12.5rem);
   font-weight: 700;
   letter-spacing: .02em;
-  text-shadow: -4px -4px 4px rgb(23 23 23 / 20%);
+  text-shadow: 0 -4px 4px rgb(23 23 23 / 20%);
 }
 
 .pose-list {
-  top: max(75px, 25.556%);
+  top: 64.814815%;
   right: 8.33333%;
   width: max(5.5rem, 12.5%);
   display: grid;
@@ -266,15 +271,9 @@ body {
   width: 100%;
   min-height: max(22px, min(calc(100vw / 48), 40px));
   padding: 0;
-  border: 1px solid var(--color-warm-ivory);
+  border: 1px solid transparent;
   border-radius: inherit;
-  background:
-    linear-gradient(135deg, rgb(245 243 238 / 16%), transparent 30%, transparent 75%, rgb(36 77 150 / 12%));
-  box-shadow:
-    inset 1px 2px 4px rgb(245 243 238 / 26%),
-    inset 0 -2px 5px rgb(8 8 8 / 26%),
-    inset -1px 0 2px rgb(36 77 150 / 28%);
-  backdrop-filter: blur(2px) saturate(1.08);
+  background: transparent;
   color: inherit;
   font: inherit;
   font-weight: 400;
@@ -283,15 +282,79 @@ body {
   white-space: nowrap;
 }
 
+.pose-list button::before,
+.pose-list button::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.pose-list button::before {
+  inset: -1px;
+  border: 1px solid var(--color-warm-ivory);
+  background:
+    linear-gradient(135deg, rgb(245 243 238 / 16%), transparent 30%, transparent 75%, rgb(36 77 150 / 12%));
+  box-shadow:
+    inset 1px 2px 4px rgb(245 243 238 / 26%),
+    inset 0 -2px 5px rgb(8 8 8 / 26%),
+    inset -1px 0 2px rgb(36 77 150 / 28%);
+  backdrop-filter: blur(2px) saturate(1.08);
+}
+
+@media (hover: hover) {
+  .pose-list button:enabled:hover::before {
+    box-shadow:
+      inset 1px 2px 4px rgb(245 243 238 / 40%),
+      inset 0 -2px 5px rgb(8 8 8 / 26%),
+      inset -1px 0 2px rgb(36 77 150 / 28%);
+  }
+}
+
+.pose-list button::after {
+  inset: -1px;
+  background: var(--color-warm-ivory);
+  mask: var(--pose-knockout-mask) center / 100% 100% no-repeat;
+  opacity: 0;
+}
+
+.pose-list button::before,
+.pose-list button::after,
 .pose-label {
+  transition: opacity 250ms ease-in-out;
+}
+
+.pose-list button::before {
+  transition-property: opacity, box-shadow;
+}
+
+.pose-list button[aria-pressed="true"][data-knockout-ready]::after {
+  opacity: 1;
+}
+
+.pose-list button[aria-pressed="true"][data-knockout-ready]::before,
+.pose-list button[aria-pressed="true"][data-knockout-ready] .pose-label {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pose-list button::before,
+  .pose-list button::after,
+  .pose-label {
+    transition: none;
+  }
+}
+
+.pose-label {
+  position: relative;
   display: block;
+  width: 100%;
   transform: translateY(.1em);
 }
 
 .pose-list button:enabled { cursor: pointer; }
 
-.pose-list button:focus-visible,
-.pose-list button[aria-pressed="true"] {
+.pose-list button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }

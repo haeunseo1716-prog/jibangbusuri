@@ -1,0 +1,44 @@
+@font-face {
+  font-family: "Pretendard Dropdown";
+  src: url("assets/fonts/pretendard-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.site-dropdown {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0;
+  overflow: clip;
+  background: rgb(245 243 238 / var(--header-opacity));
+  color: var(--color-dark-surface);
+  transition: height 240ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.site-dropdown[inert] { pointer-events: none; }
+
+.site-dropdown ul {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  margin: 0;
+  padding: 40px 16px 40px var(--dropdown-start, 16px);
+  list-style: none;
+  font: 500 14px / 1.2 "Pretendard Dropdown", var(--font-body);
+  letter-spacing: .02em;
+  text-align: left;
+}
+
+.site-dropdown a { display: block; }
+
+.site-header[data-dropdown-open] nav [aria-current="page"] {
+  color: var(--color-warm-ivory);
+}
+
+.site-header[data-dropdown-open] nav [aria-expanded="true"] {
+  color: var(--color-dark-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-dropdown { transition: none; }
+}

@@ -1,0 +1,841 @@
+/* MAIN */
+
+position: relative;
+width: 1920px;
+height: 10000px;
+
+background: #FFFFFF;
+
+
+/* 브랜드 스토리 */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: calc(50% - 1920px/2);
+top: 1070px;
+
+/* Warm Ivory
+
+밝은 메인 배경 및 텍스트
+
+브랜드 소개, 시설·지점 정보, 밝은 섹션, 어두운 배경 위 텍스트
+*/
+background: #F5F3EE;
+
+
+/* MORE ABOUT US */
+
+position: absolute;
+width: 1088px;
+height: 144px;
+left: calc(50% - 1088px/2);
+top: 80px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 700;
+font-size: 120px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 144px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+background: linear-gradient(180deg, #F5F3EE 0%, #D4D2CD 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+text-fill-color: transparent;
+
+opacity: 0.3;
+
+
+/* 히어로 */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: calc(50% - 1920px/2);
+top: 0px;
+
+background: #080808;
+
+
+/* 검정 그라디언트 */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: 0px;
+top: 0px;
+
+background: radial-gradient(50% 50% at 50% 50%, rgba(245, 243, 238, 0) 0%, rgba(23, 23, 23, 0.2) 100%);
+
+
+/* 배경-에셋 2 */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: calc(50% - 1920px/2);
+top: 0px;
+
+background: url(배경-에셋.png);
+
+
+/* BEYOND LIMITS */
+
+position: absolute;
+width: 1792px;
+height: 240px;
+left: calc(50% - 1792px/2);
+top: 27px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 700;
+font-size: 200px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 240px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Antique Gold */
+color: #B59A65;
+
+text-shadow: 0px -4px 4px rgba(23, 23, 23, 0.2);
+
+
+/* 기준-에셋 1 */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: calc(50% - 1920px/2);
+top: 0px;
+
+background: url(기준-에셋.png);
+
+
+/* 흰 그라디언트 */
+
+position: absolute;
+width: 1920px;
+height: 300px;
+left: 0px;
+bottom: 0px;
+
+background: linear-gradient(180deg, rgba(8, 8, 8, 0) 0%, #F5F3EE 100%);
+
+
+/* 메뉴바 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 15px 40px;
+gap: 231px;
+
+position: absolute;
+width: 1920px;
+height: 50px;
+left: 0px;
+top: 0px;
+
+background: rgba(181, 154, 101, 0.7);
+
+
+/* 로고 */
+
+width: 76.05px;
+height: 24px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.96%;
+right: 96.27%;
+top: 26.76%;
+bottom: 42.84%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.44%;
+right: 94.71%;
+top: 26.92%;
+bottom: 43.04%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.25%;
+right: 93.96%;
+top: 26%;
+bottom: 41.9%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.66%;
+right: 94.29%;
+top: 40.69%;
+bottom: 59.22%;
+
+background: rgba(189, 39, 38, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.64%;
+right: 95.58%;
+top: 27.12%;
+bottom: 42.84%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.12%;
+right: 97.3%;
+top: 27.54%;
+bottom: 42%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.64%;
+right: 96.99%;
+top: 27.08%;
+bottom: 42.86%;
+
+background: #BD2726;
+
+
+/* Vector */
+
+position: absolute;
+left: 3.37%;
+right: 96.25%;
+top: 58.89%;
+bottom: 26.49%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.79%;
+right: 94.82%;
+top: 58.91%;
+bottom: 26.49%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.08%;
+right: 95.54%;
+top: 58.65%;
+bottom: 26.17%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 4.46%;
+right: 95.17%;
+top: 58.98%;
+bottom: 26.16%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.45%;
+right: 96.6%;
+top: 64.48%;
+bottom: 31.54%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 3.75%;
+right: 95.88%;
+top: 58.98%;
+bottom: 26.15%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.55%;
+right: 94.26%;
+top: 58.97%;
+bottom: 26.02%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.28%;
+right: 97.53%;
+top: 58.96%;
+bottom: 26%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.15%;
+right: 94.66%;
+top: 59.05%;
+bottom: 26.5%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.71%;
+right: 94.13%;
+top: 60.52%;
+bottom: 27.37%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.14%;
+right: 97.69%;
+top: 60.52%;
+bottom: 27.35%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 5.32%;
+right: 94.44%;
+top: 64.48%;
+bottom: 31.56%;
+
+background: #244D96;
+
+
+/* Vector */
+
+position: absolute;
+left: 2.08%;
+right: 97.84%;
+top: 64.48%;
+bottom: 31.53%;
+
+background: rgba(36, 77, 150, 0.988235);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.17%;
+right: 95.58%;
+top: 56.25%;
+bottom: 42.86%;
+
+background: rgba(189, 39, 38, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.93%;
+right: 94.83%;
+top: 56.85%;
+bottom: 42.86%;
+
+background: rgba(189, 39, 38, 0.960784);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.44%;
+right: 95.34%;
+top: 56.49%;
+bottom: 42.86%;
+
+background: rgba(189, 39, 38, 0.960784);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.01%;
+right: 95.88%;
+top: 58.96%;
+bottom: 40.62%;
+
+background: rgba(6, 74, 139, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 5.62%;
+right: 94.26%;
+top: 58.82%;
+bottom: 40.8%;
+
+background: rgba(6, 74, 139, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 2.35%;
+right: 97.54%;
+top: 58.81%;
+bottom: 40.91%;
+
+background: rgba(6, 74, 139, 0.960784);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.73%;
+right: 96.26%;
+top: 67.72%;
+bottom: 29.82%;
+
+background: rgba(36, 77, 150, 0.0196078);
+
+
+/* Vector */
+
+position: absolute;
+left: 3.64%;
+right: 96.15%;
+top: 56.65%;
+bottom: 42.98%;
+
+background: rgba(189, 39, 38, 0.964706);
+
+
+/* Vector */
+
+position: absolute;
+left: 4.72%;
+right: 95.17%;
+top: 59.09%;
+bottom: 40.2%;
+
+background: rgba(6, 74, 139, 0.964706);
+
+
+/* GNB */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 200px;
+
+width: 1175px;
+height: 19px;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* ABOUT */
+
+width: 56px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* LOCATIONS */
+
+width: 92px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* TRAINING */
+
+width: 77px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* MEMBERSHIP */
+
+width: 105px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* SHOP */
+
+width: 45px;
+height: 19px;
+
+font-family: 'Pretendard';
+font-style: normal;
+font-weight: 600;
+font-size: 16px;
+line-height: 120%;
+/* 또는 19px */
+display: flex;
+align-items: center;
+text-align: center;
+letter-spacing: 0.02em;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* 검색 아이콘 */
+
+width: 24px;
+height: 24px;
+
+/* Warm Ivory
+
+밝은 메인 배경 및 텍스트
+
+브랜드 소개, 시설·지점 정보, 밝은 섹션, 어두운 배경 위 텍스트
+*/
+border: 2px solid #F5F3EE;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* 포즈 */
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+gap: 24px;
+
+position: absolute;
+width: 240px;
+height: 168px;
+left: 1520px;
+top: 700px;
+
+
+
+/* 포즈 1 */
+
+box-sizing: border-box;
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+
+width: 240px;
+height: 40px;
+
+/* Warm Ivory
+
+밝은 메인 배경 및 텍스트
+
+브랜드 소개, 시설·지점 정보, 밝은 섹션, 어두운 배경 위 텍스트
+*/
+border: 1px solid #F5F3EE;
+border-radius: 100px;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* DOUBLE BICEPS */
+
+width: 184px;
+height: 29px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 29px */
+display: flex;
+align-items: center;
+text-align: center;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* 포즈 2 */
+
+box-sizing: border-box;
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+
+width: 240px;
+height: 40px;
+
+/* Warm Ivory
+
+밝은 메인 배경 및 텍스트
+
+브랜드 소개, 시설·지점 정보, 밝은 섹션, 어두운 배경 위 텍스트
+*/
+border: 1px solid #F5F3EE;
+border-radius: 100px;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* SINGLE BICEPS */
+
+width: 170px;
+height: 29px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 29px */
+display: flex;
+align-items: center;
+text-align: center;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* 포즈 3 */
+
+box-sizing: border-box;
+
+/* 오토레이아웃 */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 0px;
+
+width: 240px;
+height: 40px;
+
+/* Warm Ivory
+
+밝은 메인 배경 및 텍스트
+
+브랜드 소개, 시설·지점 정보, 밝은 섹션, 어두운 배경 위 텍스트
+*/
+border: 1px solid #F5F3EE;
+border-radius: 100px;
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* ARCHER POSE */
+
+width: 166px;
+height: 29px;
+
+font-family: 'Cinzel';
+font-style: normal;
+font-weight: 400;
+font-size: 24px;
+line-height: 120%;
+/* 상자 높이와 동일 또는 29px */
+display: flex;
+align-items: center;
+text-align: center;
+
+/* Warm Ivory */
+color: #F5F3EE;
+
+
+/* 내부 오토레이아웃 */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* 푸터 */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: 0px;
+bottom: 0px;
+

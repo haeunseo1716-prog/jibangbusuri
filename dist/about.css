@@ -1,0 +1,240 @@
+.about-page .site-header [aria-current="page"] {
+  color: var(--color-dark-background);
+}
+
+.about-page main {
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.about-frame {
+  --u: calc(100cqw / 1920);
+  position: relative;
+  height: calc(8000 * var(--u));
+  overflow: clip;
+  color: var(--color-warm-ivory);
+  background: radial-gradient(50% 50% at center, rgb(8 8 8 / 0%), #000)
+    top / 100% calc(6000 * var(--u)) no-repeat var(--color-dark-background);
+}
+
+.about-intro h1,
+.about-intro-copy,
+.about-labor,
+.about-art,
+.about-labor::after,
+.about-labor-text {
+  position: absolute;
+}
+
+.about-intro h1,
+.about-labor h2 {
+  margin: 0;
+  color: var(--color-antique-gold);
+  font: 400 calc(40 * var(--u)) / 1.2 var(--font-display);
+  letter-spacing: .02em;
+}
+
+.about-intro h1,
+.about-intro-copy {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.about-intro h1 {
+  top: calc(1050 * var(--u));
+  width: calc(1214 * var(--u));
+  font-size: calc(80 * var(--u));
+  white-space: nowrap;
+}
+
+.about-intro-copy {
+  top: calc(1162 * var(--u));
+  left: calc(605 * var(--u));
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(405 * var(--u));
+  width: calc(711 * var(--u));
+  color: white;
+  font-size: calc(32 * var(--u));
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+
+.about-intro-copy p,
+.about-labor-copy p {
+  margin: 0;
+}
+
+.about-intro-copy p + p {
+  margin-top: 1.4em;
+}
+
+.about-labor {
+  inset-inline: 0;
+  top: calc(var(--scene-y) * var(--u));
+  height: calc(1603 * var(--u));
+  isolation: isolate;
+}
+
+.about-art {
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--art-x) * var(--u));
+  width: calc(1200 * var(--u));
+  height: calc(1603 * var(--u));
+  object-fit: contain;
+}
+
+.about-labor::after {
+  content: "";
+  inset-inline-start: calc(var(--fade-x, 0) * var(--u));
+  width: 100%;
+  top: calc(var(--fade-y) * var(--u));
+  height: calc(500 * var(--u));
+  background: linear-gradient(0deg, #080808, rgb(8 8 8 / 0%));
+  pointer-events: none;
+}
+
+.about-labor-text {
+  z-index: 1;
+  inset-inline-end: calc(200 * var(--u));
+  top: calc(var(--label-y) * var(--u));
+  width: calc(var(--copy-width) * var(--u));
+  text-align: right;
+}
+
+.about-intro-copy,
+.about-labor-copy { word-break: keep-all; }
+
+.about-labor-label,
+.about-labor-copy {
+  margin: 0;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+
+.about-labor-label {
+  color: var(--color-secondary-gray);
+  font-size: calc(16 * var(--u));
+  font-weight: 600;
+}
+
+.about-labor h2 {
+  margin-top: calc(3.6 * var(--u));
+  white-space: nowrap;
+}
+
+.about-labor-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4em;
+  min-height: calc(var(--copy-height) * var(--u));
+  margin-top: calc(20 * var(--u));
+  font-size: calc(24 * var(--u));
+}
+
+.about-challenge {
+  --scene-y: 2267;
+  --art-x: -240;
+  --fade-y: 978;
+  --fade-x: -126;
+  --label-y: 230;
+  --copy-width: 488;
+  --copy-height: 374;
+}
+
+.about-perseverance {
+  --scene-y: 4332;
+  --art-x: 852;
+  --fade-y: 1068;
+  --label-y: 260;
+  --copy-width: 497;
+  --copy-height: 340;
+}
+
+.about-perseverance .about-labor-text {
+  inset-inline-start: calc(200 * var(--u));
+  inset-inline-end: auto;
+  text-align: left;
+}
+
+.about-transcendence {
+  --scene-y: 6397;
+  --art-x: -240;
+  --fade-y: 1080;
+  --label-y: 100;
+  --copy-width: 471;
+  --copy-height: 374;
+}
+
+@media (max-width: 1100px) {
+  .about-frame {
+    height: auto;
+    background-size: 100% 85%;
+    padding: clamp(7rem, 20vw, 11rem) 0 5rem;
+  }
+
+  .about-intro {
+    max-width: 45rem;
+    margin: 0 auto clamp(3rem, 12vw, 7rem);
+    padding-inline: 1.5rem;
+  }
+
+  .about-intro h1,
+  .about-intro-copy,
+  .about-labor,
+  .about-labor-text {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+
+  .about-intro h1,
+  .about-labor h2 {
+    font-size: clamp(1.65rem, 5.5vw, 3.75rem);
+    white-space: normal;
+  }
+
+  .about-intro-copy {
+    margin-top: 1.5rem;
+    min-height: 0;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+  }
+
+  .about-intro-copy br,
+  .about-labor-copy br { display: none; }
+
+  .about-labor {
+    position: relative;
+    display: grid;
+    top: auto;
+    max-width: 49rem;
+    margin: 0 auto 3.5rem;
+  }
+
+  .about-art {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .about-labor::after { content: none; }
+
+  .about-labor .about-labor-text {
+    text-align: start;
+    padding-inline: 1.5rem;
+  }
+
+  .about-labor-label { font-size: .875rem; }
+  .about-labor h2 { margin-top: .25rem; }
+
+  .about-labor-copy {
+    margin-top: 1.25rem;
+    min-height: 0;
+    font-size: 1rem;
+  }
+}

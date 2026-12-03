@@ -6,6 +6,12 @@
   <title>메인 | JIBANG BUSURI — BEYOND LIMITS</title>
   <link rel="stylesheet" href="structure.css">
   <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="first-paint-fonts.css">
+  <link rel="stylesheet" href="site-dropdown.css">
+  <script src="site-dropdown.js" defer></script>
+  <link rel="stylesheet" href="main-reveal.css">
+  <script src="main-reveal.js" defer></script>
+  <script src="pose-knockout.js" defer></script>
   <script src="poses.js" defer></script>
   <link rel="stylesheet" href="brand-cursor.css">
   <script src="brand-cursor.js" defer></script>
@@ -34,20 +40,26 @@
     </nav>
     <span class="header-search" aria-hidden="true"></span>
   </header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="main-reveal" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <img class="scene-layer" src="assets/main/sky-pedestal.webp" width="3840" height="2160" alt="">
-      <img id="heracles" class="scene-layer" src="assets/main/heracles-neutral.webp" width="3840" height="2160" alt="푸른 하늘 아래 받침대 위에 선 헤라클레스">
-      <h1 id="hero-title" class="hero-title">BEYOND<br>LIMITS</h1>
-      <ul class="pose-list" aria-label="헤라클레스 포즈">
-        <li><button type="button" data-pose="double-biceps" aria-pressed="false" disabled><span class="pose-label">DOUBLE BICEPS</span></button></li>
-        <li><button type="button" data-pose="single-biceps" aria-pressed="false" disabled><span class="pose-label">SINGLE BICEPS</span></button></li>
-        <li><button type="button" data-pose="archer" aria-pressed="false" disabled><span class="pose-label">ARCHER POSE</span></button></li>
-      </ul>
+      <div class="hero-content">
+        <h1 id="hero-title" class="hero-title">BEYOND LIMITS</h1>
+        <img id="heracles" class="scene-layer hero-character" src="assets/main/heracles-neutral.webp" width="3840" height="2160" alt="푸른 하늘 아래 받침대 위에 선 헤라클레스">
+        <ul class="pose-list" aria-label="헤라클레스 포즈">
+          <li><button type="button" data-pose="double-biceps" aria-pressed="false" disabled><span class="pose-label">DOUBLE BICEPS</span></button></li>
+          <li><button type="button" data-pose="single-biceps" aria-pressed="false" disabled><span class="pose-label">SINGLE BICEPS</span></button></li>
+          <li><button type="button" data-pose="archer" aria-pressed="false" disabled><span class="pose-label">ARCHER POSE</span></button></li>
+        </ul>
+      </div>
     </section>
-    <section class="review-content" aria-labelledby="story-title">
-      <h2 id="story-title">브랜드 스토리</h2>
-      <a href="about.html">브랜드 소개</a>
+    <section id="brand-story" class="review-content reveal-story" aria-labelledby="story-title" tabindex="-1">
+      <a class="reveal-scroll" href="#brand-story">
+        <span>Scroll to the bottom</span>
+        <span class="reveal-arrow" aria-hidden="true"></span>
+      </a>
+      <h2 id="story-title" lang="en">MORE ABOUT US</h2>
+      <p><a href="about.html">브랜드 소개</a></p>
     </section>
   </main>
   <footer>

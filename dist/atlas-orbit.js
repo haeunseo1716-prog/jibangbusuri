@@ -93,14 +93,17 @@ function activate() {
   gallery.hidden = false
   width = gallery.clientWidth
   draw()
+  let labelsReady = false
   document.fonts.ready.then(() => {
-    if (!signal.aborted) rasterizeLabels()
+    if (signal.aborted) return
+    labelsReady = true
+    rasterizeLabels()
   })
 
   const sizeObserver = new ResizeObserver(([entry]) => {
     width = entry.contentRect.width
     draw()
-    rasterizeLabels()
+    if (labelsReady) rasterizeLabels()
   })
   sizeObserver.observe(gallery)
 

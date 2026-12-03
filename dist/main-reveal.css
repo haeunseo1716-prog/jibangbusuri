@@ -1,0 +1,158 @@
+.main-reveal {
+  --reveal-height: 100vh;
+  --reveal-gradient-height: calc(var(--reveal-height) * 5 / 18);
+  --reveal-overlap: calc(var(--reveal-height) / 108);
+  position: relative;
+  isolation: isolate;
+}
+
+@supports (height: 100dvh) {
+  .main-reveal { --reveal-height: 100dvh; }
+}
+
+.main-reveal > .hero {
+  position: sticky;
+  top: 0;
+  min-height: var(--reveal-height);
+  height: var(--reveal-height);
+  margin-bottom: calc(-1 * var(--reveal-overlap));
+  aspect-ratio: auto;
+  overflow: clip;
+  background: var(--color-dark-background);
+  z-index: 0;
+}
+
+.main-reveal > .hero::after {
+  inset: 0;
+  height: auto;
+  background: radial-gradient(
+    ellipse 50% 50% at center,
+    rgb(245 243 238 / 0%),
+    rgb(23 23 23 / 20%)
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: var(--hero-content-opacity, 1);
+  transform: scale(var(--hero-content-scale, 1));
+  transform-origin: 50% 50%;
+}
+
+.hero-content > .hero-character,
+.hero-content > .pose-video { z-index: 2; }
+
+.hero-content > .pose-list { z-index: 3; }
+
+.hero-content:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-scroll {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-end: calc(100% - var(--reveal-overlap) + max(1rem, env(safe-area-inset-bottom)));
+  transform: translateX(-50%);
+  display: inline-flex;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  align-items: center;
+  gap: .65rem;
+  white-space: nowrap;
+  color: var(--color-dark-background);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  text-decoration: none;
+}
+
+.reveal-arrow {
+  width: .6em;
+  height: .6em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-.12em) rotate(45deg);
+}
+
+.reveal-scroll:focus-visible,
+.reveal-story a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.reveal-story {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: var(--reveal-height);
+  padding: clamp(2rem, calc(100vw / 24), 5rem) clamp(1rem, 8vw, 9.6rem);
+  background: var(--color-warm-ivory);
+  color: var(--color-dark-background);
+  box-shadow: 0 -8px 24px rgb(8 8 8 / 13%);
+}
+
+.reveal-story::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(100% - var(--reveal-overlap));
+  height: var(--reveal-gradient-height);
+  background: linear-gradient(
+    to bottom,
+    rgb(245 243 238 / 0%),
+    var(--color-warm-ivory) calc(100% - 16px)
+  );
+  pointer-events: none;
+}
+
+.reveal-story h2 {
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 1088px);
+  margin: 0;
+  font: 700 clamp(1.75rem, 6.25vw, 7.5rem) / 1.2 var(--font-display);
+  letter-spacing: .02em;
+  text-align: center;
+  background: linear-gradient(180deg, var(--color-warm-ivory), #D4D2CD);
+  background-clip: text;
+  color: transparent;
+  opacity: .3;
+}
+
+@media (min-width: 720px) {
+  .reveal-story h2 { white-space: nowrap; }
+}
+
+.reveal-story p { margin: 2rem 0 0; }
+.reveal-story a { color: inherit; text-underline-offset: .25em; }
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .main-reveal .hero-title { top: max(5.5rem, 14%); }
+  .main-reveal .pose-list {
+    top: auto;
+    bottom: max(4.75rem, calc(env(safe-area-inset-bottom) + 4rem));
+    right: max(1rem, 5%);
+    width: min(9rem, 38%);
+    gap: .45rem;
+  }
+
+  .main-reveal .pose-list button { min-height: 44px; }
+  .reveal-scroll { inset-inline-start: 50%; }
+}
+
+@media (forced-colors: active) {
+  .reveal-story h2 {
+    background: none;
+    color: CanvasText;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-reveal > .hero { position: relative; }
+  .hero-content { opacity: 1; transform: none; }
+}
