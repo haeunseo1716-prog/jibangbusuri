@@ -1,0 +1,144 @@
+/* User-provided Figma export. Each design layer is recorded separately. */
+
+/* 브랜드 철학 */
+.brand-philosophy {
+  position: absolute;
+  width: 1920px;
+  height: 850px;
+  left: calc(50% - 1920px / 2);
+  top: 2150px;
+  background: #171717;
+}
+
+/* 인간의 가능성에는 한계가 없다고 믿습니다.
+   지방부수리는 그 가능성이 실현되는 공간을 만들어갑니다. */
+.philosophy-copy {
+  position: absolute;
+  width: 622px;
+  height: 117px;
+  left: calc(50% - 622px / 2);
+  top: 484px;
+  font-family: 'Pretendard';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 140%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: -0.025em;
+  color: #F5F3EE;
+}
+
+/* 브랜드 철학 더 알아보기 ↗ */
+.philosophy-link {
+  position: absolute;
+  width: 205px;
+  height: 28px;
+  left: calc(50% - 205px / 2 + 0.5px);
+  top: 649px;
+  font-family: 'Pretendard';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 140%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: -0.025em;
+  text-decoration-line: underline;
+  color: #B59A65;
+}
+
+/* 흰 그라디언트 */
+.philosophy-gradient {
+  position: absolute;
+  width: 1920px;
+  height: 400px;
+  left: calc(50% - 1920px / 2);
+  top: 0px;
+  background: linear-gradient(180deg, #F5F3EE 0%, rgba(245, 243, 238, 0) 100%);
+}
+
+/* FROM MORTAL TO IMMORTAL */
+.philosophy-title {
+  position: absolute;
+  width: 907px;
+  height: 288px;
+  left: calc(50% - 907px / 2 + 0.5px);
+  top: 140px;
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 120px;
+  line-height: 120%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: #B59A65;
+}
+
+/* 브랜드 영상 */
+.brand-videos {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: calc(50% - 1920px / 2);
+  top: 1070px;
+  background: #F5F3EE;
+}
+
+/* hf_20261203_123909_27e72cf3-1cc3-49ab-8840-bbb8c6cde95c 1 */
+.botanical {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: calc(50% - 1920px / 2);
+  top: 304px;
+  background: url(hf_20261203_123909_27e72cf3-1cc3-49ab-8840-bbb8c6cde95c.png);
+}
+
+/* MORE ABOUT US */
+.video-title {
+  position: absolute;
+  width: 1698px;
+  height: 240px;
+  left: calc(50% - 1698px / 2);
+  top: calc(50% - 240px / 2 - 298px);
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 200px;
+  line-height: 120%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: #A3A3A3;
+  opacity: 0.5;
+}
+
+/* Rectangle 1–6 */
+:is(.rectangle-1, .rectangle-2, .rectangle-3, .rectangle-4, .rectangle-5, .rectangle-6) {
+  position: absolute;
+  width: 462px;
+  height: 260px;
+  background: url(image.png);
+  border: 5px solid #B59A65;
+}
+.rectangle-1, .rectangle-4 { left: calc(50% - 462px / 2); }
+.rectangle-2, .rectangle-5 { left: calc(50% - 462px / 2 - 529px); }
+.rectangle-3, .rectangle-6 { left: 1258px; }
+.rectangle-1, .rectangle-2, .rectangle-3 { top: 386px; }
+.rectangle-4, .rectangle-5, .rectangle-6 { top: 706px; }
+
+/* 흰 그라디언트 */
+.hero-gradient {
+  position: absolute;
+  width: 1920px;
+  height: 300px;
+  left: 0px;
+  bottom: 1070px;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0) 0%, #F5F3EE 100%);
+}

@@ -1,0 +1,535 @@
+{
+  "version": 8,
+  "name": "Jibang Busuri Reference Dark",
+  "glyphs": "https://tiles.basemaps.cartocdn.com/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "carto": {
+      "type": "vector",
+      "tiles": [
+        "https://tiles.basemaps.cartocdn.com/vectortiles/carto.streets/v2/{z}/{x}/{y}.mvt"
+      ],
+      "minzoom": 0,
+      "maxzoom": 15
+    }
+  },
+  "layers": [
+    {
+      "id": "land",
+      "type": "background",
+      "paint": {
+        "background-color": "#282828"
+      }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "carto",
+      "source-layer": "water",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "fill-color": "#303030"
+      }
+    },
+    {
+      "id": "rivers",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "water",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "kind"
+          ],
+          "river"
+        ]
+      ],
+      "paint": {
+        "line-color": "#303030",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.8,
+          16,
+          3
+        ]
+      }
+    },
+    {
+      "id": "local-roads",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "roads",
+      "minzoom": 13,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "residential",
+            "unclassified",
+            "living_street"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#353535",
+        "line-opacity": 1,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.45,
+          15,
+          0.85,
+          18,
+          1.65
+        ]
+      }
+    },
+    {
+      "id": "secondary-roads",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "roads",
+      "minzoom": 9,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "secondary",
+            "tertiary"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#353535",
+        "line-opacity": 1,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.55,
+          12,
+          1,
+          15,
+          1.8,
+          18,
+          3
+        ]
+      }
+    },
+    {
+      "id": "primary-roads",
+      "type": "line",
+      "source": "carto",
+      "source-layer": "roads",
+      "minzoom": 6,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "motorway",
+            "trunk",
+            "primary"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#414141",
+        "line-opacity": 1,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          0.8,
+          11,
+          1.7,
+          15,
+          3.2,
+          18,
+          5
+        ]
+      }
+    },
+    {
+      "id": "regions",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "places",
+      "minzoom": 5,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "region"
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:ko"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          [
+            "get",
+            "name:en"
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          11,
+          9,
+          13
+        ],
+        "text-font": [
+          "Noto Sans Regular",
+          "Noto Sans CJK JP Regular"
+        ],
+        "text-padding": 6,
+        "text-max-width": 10
+      },
+      "paint": {
+        "text-color": "#808080",
+        "text-opacity": 0.94,
+        "text-halo-color": "#282828",
+        "text-halo-width": 1.25
+      },
+      "maxzoom": 10
+    },
+    {
+      "id": "cities",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "places",
+      "minzoom": 5,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "city",
+            "capital"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:ko"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          [
+            "get",
+            "name:en"
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          13,
+          10,
+          16,
+          13,
+          20,
+          16,
+          22
+        ],
+        "text-font": [
+          "Noto Sans Regular",
+          "Noto Sans CJK JP Regular"
+        ],
+        "text-padding": 6,
+        "text-max-width": 10
+      },
+      "paint": {
+        "text-color": "#D0D0D0",
+        "text-opacity": 1,
+        "text-halo-color": "#282828",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "towns",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "places",
+      "minzoom": 11,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "town"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:ko"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          [
+            "get",
+            "name:en"
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          12,
+          15,
+          15
+        ],
+        "text-font": [
+          "Noto Sans Regular",
+          "Noto Sans CJK JP Regular"
+        ],
+        "text-padding": 6,
+        "text-max-width": 10
+      },
+      "paint": {
+        "text-color": "#808080",
+        "text-opacity": 1,
+        "text-halo-color": "#282828",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "districts",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "places",
+      "minzoom": 13,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "suburb",
+            "quarter"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:ko"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          [
+            "get",
+            "name:en"
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          11,
+          16,
+          14
+        ],
+        "text-font": [
+          "Noto Sans Regular",
+          "Noto Sans CJK JP Regular"
+        ],
+        "text-padding": 6,
+        "text-max-width": 10
+      },
+      "paint": {
+        "text-color": "#808080",
+        "text-opacity": 0.92,
+        "text-halo-color": "#282828",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "major-road-names",
+      "type": "symbol",
+      "source": "carto",
+      "source-layer": "roads",
+      "minzoom": 14,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind_detail"
+        ],
+        [
+          "literal",
+          [
+            "motorway",
+            "trunk",
+            "primary"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:ko"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          [
+            "get",
+            "name:en"
+          ]
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          10,
+          17,
+          12
+        ],
+        "text-font": [
+          "Noto Sans Regular",
+          "Noto Sans CJK JP Regular"
+        ],
+        "text-padding": 6,
+        "text-max-width": 10,
+        "symbol-placement": "line",
+        "symbol-spacing": 350
+      },
+      "paint": {
+        "text-color": "#808080",
+        "text-opacity": 0.86,
+        "text-halo-color": "#282828",
+        "text-halo-width": 1.25
+      }
+    }
+  ]
+}

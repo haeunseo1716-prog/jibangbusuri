@@ -1,0 +1,188 @@
+@font-face {
+  font-family: Pretendard;
+  src: url("assets/fonts/pretendard-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.branch-locator {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 950fr) minmax(0, 850fr);
+  gap: clamp(16px, 1.25vw, 24px);
+  padding: clamp(40px, 4.6875vw, 90px) clamp(24px, 2.395833vw, 46px) clamp(40px, 4.6875vw, 90px) clamp(24px, 2.604167vw, 50px);
+  color: var(--color-dark-surface);
+  background: var(--color-dark-surface);
+  font: 500 16px / 1.2 var(--font-body);
+  letter-spacing: -.025em;
+}
+
+.branch-map {
+  isolation: isolate;
+  position: relative;
+  min-width: 0;
+  background: var(--color-dark-background);
+}
+
+#branch-map-canvas { position: absolute; inset: 0; font-family: inherit; }
+.branch-map-status {
+  position: absolute;
+  z-index: 1000;
+  inset: auto 12px 28px;
+  margin: 0;
+  padding: 10px;
+  background: var(--color-warm-ivory);
+  pointer-events: none;
+}
+.branch-map-pin svg { display: block; width: 25px; height: 30px; }
+.branch-map-pin:focus-visible { outline: 2px solid #244d96; outline-offset: 3px; }
+
+.branch-panel {
+  min-width: 0;
+  height: 900px;
+  display: flex;
+  flex-direction: column;
+  padding: 27px clamp(20px, 2.083333vw, 40px);
+  background: var(--color-warm-ivory);
+}
+.branch-filters { display: grid; gap: 8px; flex: none; }
+.branch-field { position: relative; }
+.branch-field :is(select, input) {
+  width: 100%;
+  height: 41px;
+  border: 1px solid var(--color-dark-surface);
+  border-radius: 0;
+  padding: 0 42px 0 20px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.branch-field select { appearance: none; }
+.branch-field input::placeholder { color: var(--color-secondary-gray); opacity: 1; }
+.branch-field > svg {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.branch-field input::-webkit-search-cancel-button { margin-inline-end: 2px; }
+
+.branch-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 0 16px 16px 0;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+.branch-list::-webkit-scrollbar { width: 12px; }
+.branch-list::-webkit-scrollbar-track { background: #e2ded4; }
+.branch-list::-webkit-scrollbar-thumb { background: #71634a; border: 2px solid #e2ded4; }
+@supports not selector(::-webkit-scrollbar) {
+  .branch-list { scrollbar-color: #71634a #e2ded4; scrollbar-width: thin; }
+}
+.branch-card[hidden] { display: none; }
+.branch-card {
+  display: grid;
+  gap: 20px;
+  border: 1px solid var(--color-dark-surface);
+  padding: 15px 20px;
+}
+.branch-card-heading h2, .branch-card-heading p, .branch-card dl, .branch-card dd { margin: 0; }
+.branch-card-heading h2 { color: var(--color-dark-background); font: 600 20px / 1.2 var(--font-body); }
+.branch-card-heading p { color: var(--color-secondary-gray); margin-top: 4px; font-size: 14px; min-height: 17px; }
+.branch-card .branch-stats { margin-top: -4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.branch-stats > div {
+  min-height: 85px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  color: var(--color-warm-ivory);
+  background: var(--color-dark-surface);
+}
+.branch-stats dt { font-size: 14px; color: var(--color-secondary-gray); }
+.branch-stats dd { font-size: 20px; font-weight: 600; letter-spacing: .02em; }
+.branch-details { display: grid; gap: 16px; }
+.branch-details > div, .branch-details dt { display: flex; align-items: center; }
+.branch-details > div { justify-content: space-between; gap: 8px; }
+.branch-details dt { gap: 8px; font-weight: 600; font-size: 20px; }
+.branch-details svg { width: 20px; height: 20px; flex: none; }
+.branch-details dd { text-align: right; }
+.branch-details a { color: inherit; text-decoration: none; }
+.branch-details a:hover { text-decoration: underline; }
+.branch-link {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  background: var(--color-antique-gold);
+  color: var(--color-warm-ivory);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: underline;
+}
+.branch-locator :is(a, input, select, .branch-list):focus-visible { outline: 2px solid #244d96; outline-offset: -2px; }
+.branch-empty { margin: 12px 0; }
+
+@media (max-width: 900px) {
+  .branch-locator { grid-template-columns: minmax(0, 1fr); padding: 28px 16px; }
+  .branch-map { height: clamp(310px, 63vw, 510px); }
+  .branch-panel { height: auto; padding: 20px 16px; }
+  .branch-list { max-height: 520px; padding-right: 8px; }
+}
+
+@media (max-width: 520px) {
+  .branch-card { padding-inline: 12px; }
+  .branch-details dt, .branch-stats dd { font-size: 16px; }
+  .branch-details dd, .branch-stats dt { font-size: 13px; }
+}
+
+#branch-map-canvas.leaflet-container { background: #282828; }
+#branch-map-canvas .leaflet-tile-pane { pointer-events: none; }
+
+.branch-map-pin { color: var(--color-warm-ivory); }
+.branch-map-pin.is-selected { color: var(--color-antique-gold); }
+.branch-map-pin svg { filter: drop-shadow(0 1px 2px #080808); }
+
+.branch-map .leaflet-tooltip,
+.branch-map .leaflet-bar a,
+.branch-map .leaflet-control-attribution {
+  color: var(--color-warm-ivory);
+  background: var(--color-dark-surface);
+}
+.branch-map .leaflet-tooltip { border-color: var(--color-dark-surface); }
+.branch-map .leaflet-tooltip-top::before { border-top-color: var(--color-dark-surface); }
+.branch-map .leaflet-bar a { border-color: #a3a3a34d; }
+.branch-map .leaflet-bar a:hover { background: #303030; }
+.branch-map .leaflet-bar a.leaflet-disabled { color: var(--color-secondary-gray); }
+.branch-map .leaflet-control-attribution a { color: var(--color-secondary-gray); }
+
+.branch-kakao-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.branch-kakao-canvas.is-ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.branch-map-pin-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}

@@ -16,6 +16,14 @@
   <script src="poses.js" defer></script>
   <link rel="stylesheet" href="brand-cursor.css">
   <script src="brand-cursor.js" defer></script>
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
+  <meta name="kakao-maps-app-key" content="">
+  <link rel="stylesheet" href="branch-locator.css">
+  <script src="assets/leaflet/leaflet.js" defer></script>
+  <link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
+  <script src="assets/maplibre/maplibre-gl.js" defer></script>
+  <script src="assets/maplibre/jibang-leaflet-gl.js" defer></script>
+  <script src="branch-locator.js" defer></script>
 </head>
 <body class="visual-page">
   <svg class="pose-color-filter" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -25,6 +33,17 @@
         <feFuncG type="linear" slope="0.976" intercept="-0.0024"/>
         <feFuncB type="linear" slope="0.983" intercept="0.0051"/>
       </feComponentTransfer>
+    </filter>
+    <filter id="story-title-inner-shadow" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="0" dy="3" result="offset-alpha"/>
+      <feGaussianBlur in="offset-alpha" stdDeviation="2" result="soft-alpha"/>
+      <feComposite in="SourceAlpha" in2="soft-alpha" operator="out" result="inner-edge"/>
+      <feFlood flood-color="#4B4B4B" flood-opacity=".72" result="shadow-color"/>
+      <feComposite in="shadow-color" in2="inner-edge" operator="in" result="inner-shadow"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="inner-shadow"/>
+      </feMerge>
     </filter>
   </svg>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -58,23 +77,93 @@
       <span>Scroll to the bottom</span>
       <span class="reveal-arrow" aria-hidden="true"></span>
     </a>
-    <section id="brand-story" class="review-content reveal-story" aria-labelledby="story-title" tabindex="-1">
-      <h2 id="story-title" lang="en">MORE ABOUT US</h2>
-      <ul class="story-videos" aria-label="지방부수리 유튜브 영상">
-        <li><a href="https://youtu.be/3ZpgSYB_nj8?si=CI18J90q9iLTgdMd" target="_blank" rel="noopener noreferrer"
-          aria-label="지방부수리 유튜브 영상 1 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://youtu.be/9M6GxAuwMmo?si=gOopV6XCYwq5kHis" target="_blank" rel="noopener noreferrer"
-          aria-label="지방부수리 유튜브 영상 2 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://youtu.be/5iUW_ayLlJc?si=_xCsPEYoAXumBvM7" target="_blank" rel="noopener noreferrer"
-          aria-label="지방부수리 유튜브 영상 3 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://youtu.be/GakV7IUIOUY?si=qhj2hH0iYkjCyYES" target="_blank" rel="noopener noreferrer"
-          aria-label="지방부수리 유튜브 영상 4 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://youtu.be/LV-s-hloxHg?si=Cn3xlWGZPUcC_1yl" target="_blank" rel="noopener noreferrer"
-          aria-label="지방부수리 유튜브 영상 5 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://youtu.be/sPcusENhXKk?si=laxl8Wed573WiC71" target="_blank" rel="noopener noreferrer"
-          aria-label="지방부수리 유튜브 영상 6 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-      </ul>
-      <p><a href="about.html">브랜드 소개</a></p>
+    <div id="brand-story" class="brand-feature" tabindex="-1">
+      <img class="brand-botanical" src="assets/main/brand-botanical.webp" width="3840" height="2160" alt="" loading="lazy" decoding="async">
+      <section class="reveal-story" aria-labelledby="story-title">
+        <h2 id="story-title" lang="en">MORE ABOUT US</h2>
+        <ul class="story-videos" aria-label="지방부수리 유튜브 영상">
+          <li><a href="https://youtu.be/9M6GxAuwMmo?si=gOopV6XCYwq5kHis" target="_blank" rel="noopener noreferrer"
+            aria-label="지방부수리 유튜브 영상 1 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://youtu.be/3ZpgSYB_nj8?si=CI18J90q9iLTgdMd" target="_blank" rel="noopener noreferrer"
+            aria-label="지방부수리 유튜브 영상 2 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://youtu.be/5iUW_ayLlJc?si=_xCsPEYoAXumBvM7" target="_blank" rel="noopener noreferrer"
+            aria-label="지방부수리 유튜브 영상 3 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://youtu.be/LV-s-hloxHg?si=Cn3xlWGZPUcC_1yl" target="_blank" rel="noopener noreferrer"
+            aria-label="지방부수리 유튜브 영상 4 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://youtu.be/GakV7IUIOUY?si=qhj2hH0iYkjCyYES" target="_blank" rel="noopener noreferrer"
+            aria-label="지방부수리 유튜브 영상 5 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://youtu.be/sPcusENhXKk?si=laxl8Wed573WiC71" target="_blank" rel="noopener noreferrer"
+            aria-label="지방부수리 유튜브 영상 6 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
+        </ul>
+      </section>
+      <section class="brand-philosophy" aria-labelledby="philosophy-title">
+        <h2 id="philosophy-title" lang="en">FROM MORTAL<br>TO IMMORTAL</h2>
+        <div class="brand-philosophy-copy">
+          <p>인간의 가능성에는 한계가 없다고 믿습니다.</p>
+          <p>지방부수리는 그 가능성이 실현되는 공간을 만들어갑니다.</p>
+        </div>
+        <a href="about.html">브랜드 철학 더 알아보기 <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <section id="branch-locator" class="branch-locator" aria-label="지점 찾기">
+      <div class="branch-map" role="region" aria-label="지방부수리 지점 지도">
+        <div id="branch-map-canvas"></div>
+        <p class="branch-map-status" role="status" hidden>지도를 불러오는 중입니다.</p>
+        <noscript><p class="branch-map-status">지점 자세히 보기에서 네이버 지도를 열 수 있습니다.</p></noscript>
+      </div>
+      <div class="branch-panel">
+        <div class="branch-filters">
+          <div class="branch-field">
+            <select id="branch-region" aria-label="지역 선택">
+              <option value="">전체 지역</option>
+              <option>충남</option>
+              <option>인천</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9 8 9-8"/></svg>
+          </div>
+          <div class="branch-field">
+            <input id="branch-search" type="search" aria-label="지점명 검색" placeholder="지점명을 검색하세요">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+          </div>
+        </div>
+        <div class="branch-list" tabindex="0" role="region" aria-label="지점 목록">
+          <article class="branch-card" data-region="충남" data-lat="36.8118894" data-lon="127.1106772" aria-labelledby="branch-01">
+            <div class="branch-card-heading">
+              <h2 id="branch-01">01. 천안 불당점</h2>
+              <p>충남 천안시 서북구 검은들1길 26 6층</p>
+            </div>
+            <dl class="branch-stats">
+              <div><dt>시설 규모</dt><dd>450평</dd></div>
+              <div><dt>운동 기구</dt><dd>150대</dd></div>
+              <div><dt>기구 브랜드</dt><dd>15개</dd></div>
+            </dl>
+            <dl class="branch-details">
+              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></svg>운영 시간</dt><dd>24시간 연중무휴</dd></div>
+              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17H2v-5l3-2 3-5h8l4 5 2 2v5h-2m-13 0h8M5 10h15M11 5v5"/><circle cx="5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>주차 안내</dt><dd>3시간 30분 무료</dd></div>
+              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3a9 9 0 0 1 8 8M13 7a5 5 0 0 1 4 4M2 6c0 8.3 7.7 16 16 16h2v-5l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5H2z"/></svg>전화 번호</dt><dd><a href="tel:0507-1344-7030">0507-1344-7030</a></dd></div>
+            </dl>
+            <a class="branch-link" href="https://map.naver.com/p/entry/place/1012207514" target="_blank" rel="noopener" aria-label="천안 불당점 네이버 지도에서 자세히 보기 (새 탭)">지점 자세히 보기</a>
+          </article>
+          <article class="branch-card" data-region="인천" data-lat="37.4020553" data-lon="126.6282699" aria-labelledby="branch-02">
+            <div class="branch-card-heading">
+              <h2 id="branch-02">02. 인천 송도점</h2>
+              <p>인천 연수구 인천타워대로 365 상가 A동 지하1층 101호</p>
+            </div>
+            <dl class="branch-stats">
+              <div><dt>시설 규모</dt><dd>1000평</dd></div>
+              <div><dt>운동 기구</dt><dd>240대</dd></div>
+              <div><dt>기구 브랜드</dt><dd>파나타 파일럿</dd></div>
+            </dl>
+            <dl class="branch-details">
+              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></svg>운영 시간</dt><dd>24시간 연중무휴</dd></div>
+              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17H2v-5l3-2 3-5h8l4 5 2 2v5h-2m-13 0h8M5 10h15M11 5v5"/><circle cx="5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>주차 안내</dt><dd>3시간 무료</dd></div>
+              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3a9 9 0 0 1 8 8M13 7a5 5 0 0 1 4 4M2 6c0 8.3 7.7 16 16 16h2v-5l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5H2z"/></svg>전화 번호</dt><dd><a href="tel:0507-1390-2081">0507-1390-2081</a></dd></div>
+            </dl>
+            <a class="branch-link" href="https://map.naver.com/p/entry/place/2009546185" target="_blank" rel="noopener" aria-label="인천 송도점 네이버 지도에서 자세히 보기 (새 탭)">지점 자세히 보기</a>
+          </article>
+          <p class="branch-empty" role="status" hidden>검색 조건에 맞는 지점이 없습니다.</p>
+        </div>
+      </div>
     </section>
   </main>
   <footer>

@@ -11,9 +11,9 @@ const keysHeld = new Set()
 // The focus point, approach and brief rest vary with each scene.
 const beats = [
   { focus: .55, pace: 560, brake: 590, rest: .32 },
-  { focus: .53, pace: 670, brake: 440, rest: .60, approach: .88, shift: 46, scale: .944, light: .72 },
-  { focus: .58, pace: 610, brake: 530, rest: .36, approach: .76, shift: 34, scale: .962, light: .81 },
-  { focus: .57, pace: 640, brake: 360, rest: .88, approach: 1.10, shift: 60, scale: .923, light: .65 }
+  { focus: .53, pace: 690, brake: 385, rest: .60, approach: 1.10, truck: -38, shift: 70, scale: .905, light: .65 },
+  { focus: .58, pace: 622, brake: 530, rest: .36, approach: 1.02, truck: 18, shift: 83, scale: .944, light: .79 },
+  { focus: .57, pace: 650, brake: 300, rest: .96, approach: 1.32, truck: -50, shift: 104, scale: .859, light: .54 }
 ]
 
 let enabled = !location.hash && scrollY === 0
@@ -50,7 +50,7 @@ function measure() {
     const point = Math.min(limit, Math.max(0, scrollY + (box.top + box.bottom) / 2 - viewport * beat.focus))
     return { ...beat, point, art, approach: viewport * beat.approach }
   })
-  route = { limit, scenes, anchors: [0, ...scenes.map(scene => scene.point), limit] }
+  route = { limit, scenes, motionScale: Math.min(1, Math.max(.42, aboutFrame.clientWidth / 1920)), anchors: [0, ...scenes.map(scene => scene.point), limit] }
   routeDirty = false
 }
 
@@ -65,13 +65,17 @@ function resetFromScroll() {
 
 function renderDepth() {
   if (reducedMotion.matches) return
-  const { anchors } = route
+  const { anchors, motionScale } = route
   for (let i = 1; i < anchors.length; i++) {
     const end = anchors[i]
     const start = anchors[i - 1]
     if (position > end || end <= start) continue
     const phase = (position - start) / (end - start)
-    fabric.style.setProperty('--fabric-shift', `${(-24 * Math.sin(Math.PI * phase) ** 2).toFixed(3)}px`)
+    const fabricDepth = Math.sin(Math.PI * phase) ** 2
+    const sceneTruck = route.scenes[i - 1]?.truck ?? 0
+    const fabricTruck = Math.max(-16, Math.min(16, -sceneTruck * .32))
+    fabric.style.setProperty('--fabric-truck', `${(fabricTruck * fabricDepth * motionScale).toFixed(3)}px`)
+    fabric.style.setProperty('--fabric-shift', `${(-36 * fabricDepth * motionScale).toFixed(3)}px`)
     break
   }
   for (const scene of route.scenes) {
@@ -80,7 +84,9 @@ function renderDepth() {
     const depth = t * t * (3 - 2 * t)
     if (scene.depth === depth) continue
     scene.depth = depth
-    scene.art.style.setProperty('--scene-shift', `${-scene.shift * (1 - depth)}px`)
+    // A lower origin on Perseverance keeps its plinth anchored during the climb.
+    scene.art.style.setProperty('--scene-truck', `${scene.truck * (1 - depth) * motionScale}px`)
+    scene.art.style.setProperty('--scene-shift', `${-scene.shift * (1 - depth) * motionScale}px`)
     scene.art.style.setProperty('--scene-scale', String(scene.scale + (1 - scene.scale) * depth))
     scene.art.style.setProperty('--scene-light', String(scene.light + (1 - scene.light) * depth))
   }
@@ -293,6 +299,7 @@ listen(document, 'visibilitychange', () => {
 listen(reducedMotion, 'change', () => {
   if (reducedMotion.matches) {
     for (const art of sculptures) {
+      art.style.removeProperty('--scene-truck')
       art.style.removeProperty('--scene-shift')
       art.style.removeProperty('--scene-scale')
       art.style.removeProperty('--scene-light')
