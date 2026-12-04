@@ -6,7 +6,7 @@
   const groups = {
     'about.html': [['브랜드 소개', 'about.html#brand-introduction'], ['브랜드 철학', 'about.html#challenge']],
     'locations.html': [['전체 지점 보기', 'locations.html']],
-    'training.html': [['퍼스널 트레이닝', 'training.html'], ['트레이너', 'training.html']],
+    'training.html': [['퍼스널 트레이닝', 'training.html'], ['트레이너', 'trainers.html']],
     'membership.html': [['이용권', 'membership.html'], ['이용 안내', 'membership.html']]
   }
 
