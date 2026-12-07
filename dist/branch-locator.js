@@ -146,11 +146,11 @@
   }
 
   function startKakao(appKey) {
-    const fallbackCanvas = document.querySelector('#branch-map-canvas');
+    const mapCanvas = document.querySelector('#branch-map-canvas');
     const container = document.createElement('div');
     container.className = 'branch-kakao-canvas';
     container.inert = true;
-    fallbackCanvas.after(container);
+    mapCanvas.after(container);
 
     const sdk = document.createElement('script');
     const url = new URL('https://dapi.kakao.com/v2/maps/sdk.js');
@@ -162,22 +162,23 @@
     let resize;
     let cleanUpMap;
 
-    function keepFallback() {
+    function showKakaoError() {
       cancelled = true;
       clearTimeout(timeout);
       resize?.disconnect();
       cleanUpMap?.();
       container.remove();
       sdk.remove();
+      if (!status.hidden) status.textContent = '지도 연결을 확인하거나 지점 자세히 보기를 이용해 주세요.';
     }
 
-    const timeout = setTimeout(keepFallback, 15000);
-    sdk.onerror = keepFallback;
+    const timeout = setTimeout(showKakaoError, 15000);
+    sdk.onerror = showKakaoError;
     sdk.onload = () => {
       if (cancelled) return;
       const maps = window.kakao?.maps;
       if (!maps?.load) {
-        keepFallback();
+        showKakaoError();
         return;
       }
 
@@ -235,7 +236,7 @@
             updateMap = updateKakao;
             container.classList.add('is-ready');
             container.inert = false;
-            fallbackCanvas.inert = true;
+            mapCanvas.inert = true;
             status.hidden = true;
             showMatches();
           }
@@ -245,7 +246,7 @@
           resize = new ResizeObserver(() => kakaoMap.relayout());
           resize.observe(container);
         } catch {
-          keepFallback();
+          showKakaoError();
         }
       });
     };
@@ -253,8 +254,8 @@
   }
 
   function startMap() {
-    startLeaflet();
     const key = document.querySelector('meta[name="kakao-maps-app-key"]')?.content.trim();
+    startLeaflet();
     if (key) startKakao(key);
   }
 

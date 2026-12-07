@@ -1,0 +1,10 @@
+.trainer-page .site-header { background: rgb(171 143 83 / 78%); }
+.trainer-page .site-header a[aria-current="page"] { color: #140f08; }
+.trainer-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.trainer-scene { position: relative; width: 100%; aspect-ratio: 1920 / 3413; overflow: hidden; background: #25466a; }
+.trainer-scene img { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; }
+.trainer-sky { left: 0%; top: 0%; width: 100%; }
+.trainer-canopy { left: 0%; top: 0%; width: 100%; }
+.trainer-garden { left: 0%; top: 68.3562848%; width: 100%; }
+.trainer-heracles { left: 58.07292%; top: 90.4189862%; width: 15.1041667%; }
+.trainer-apple { left: 60.52083%; top: 91.5616759%; width: 1.82291667%; }

@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="brand-cursor.css">
   <script src="brand-cursor.js" defer></script>
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-  <meta name="kakao-maps-app-key" content="">
+  <meta name="kakao-maps-app-key" content="529319902eebd093b2d954ea9ba4fa70">
   <link rel="stylesheet" href="branch-locator.css">
   <script src="assets/leaflet/leaflet.js" defer></script>
   <link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
@@ -81,20 +81,26 @@
       <img class="brand-botanical" src="assets/main/brand-botanical.webp" width="3840" height="2160" alt="" loading="lazy" decoding="async">
       <section class="reveal-story" aria-labelledby="story-title">
         <h2 id="story-title" lang="en">MORE ABOUT US</h2>
-        <ul class="story-videos" aria-label="지방부수리 유튜브 영상">
-          <li><a href="https://youtu.be/9M6GxAuwMmo?si=gOopV6XCYwq5kHis" target="_blank" rel="noopener noreferrer"
-            aria-label="지방부수리 유튜브 영상 1 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://youtu.be/3ZpgSYB_nj8?si=CI18J90q9iLTgdMd" target="_blank" rel="noopener noreferrer"
-            aria-label="지방부수리 유튜브 영상 2 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://youtu.be/5iUW_ayLlJc?si=_xCsPEYoAXumBvM7" target="_blank" rel="noopener noreferrer"
-            aria-label="지방부수리 유튜브 영상 3 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://youtu.be/LV-s-hloxHg?si=Cn3xlWGZPUcC_1yl" target="_blank" rel="noopener noreferrer"
-            aria-label="지방부수리 유튜브 영상 4 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://youtu.be/GakV7IUIOUY?si=qhj2hH0iYkjCyYES" target="_blank" rel="noopener noreferrer"
-            aria-label="지방부수리 유튜브 영상 5 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-          <li><a href="https://youtu.be/sPcusENhXKk?si=laxl8Wed573WiC71" target="_blank" rel="noopener noreferrer"
-            aria-label="지방부수리 유튜브 영상 6 (새 탭)"><img alt="" width="1280" height="720" loading="lazy" decoding="async"></a></li>
-        </ul>
+        <div class="story-carousel" role="group" aria-roledescription="캐러셀" aria-label="지방부수리 영상" aria-describedby="story-carousel-help" tabindex="0">
+          <div class="story-carousel-stage">
+            <ul class="story-videos" aria-label="지방부수리 유튜브 영상">
+              <li data-title="천안 지방부수리"><a href="https://youtu.be/3ZpgSYB_nj8?si=CI18J90q9iLTgdMd" target="_blank" rel="noopener noreferrer"
+                aria-label="1. 천안 지방부수리 (YouTube 새 탭)"><img alt="" width="1280" height="720" decoding="async"></a></li>
+              <li data-title="헬스장 두 사람"><a href="https://youtu.be/5iUW_ayLlJc?si=_xCsPEYoAXumBvM7" target="_blank" rel="noopener noreferrer"
+                aria-label="2. 헬스장 두 사람 (YouTube 새 탭)"><img alt="" width="1280" height="720" decoding="async"></a></li>
+              <li class="is-center" data-title="지방부수리 송도점"><a href="https://youtu.be/GakV7IUIOUY?si=qhj2hH0iYkjCyYES" target="_blank" rel="noopener noreferrer"
+                aria-label="3. 지방부수리 송도점 (YouTube 새 탭)"><img alt="" width="1280" height="720" decoding="async"></a></li>
+              <li data-title="운동 중인 보디빌더"><a href="https://youtu.be/sPcusENhXKk?si=laxl8Wed573WiC71" target="_blank" rel="noopener noreferrer"
+                aria-label="4. 운동 중인 보디빌더 (YouTube 새 탭)"><img alt="" width="1280" height="720" decoding="async"></a></li>
+              <li data-title="보디빌더 두 사람"><a href="https://youtu.be/LV-s-hloxHg?si=Cn3xlWGZPUcC_1yl" target="_blank" rel="noopener noreferrer"
+                aria-label="5. 보디빌더 두 사람 (YouTube 새 탭)"><img alt="" width="1280" height="720" decoding="async"></a></li>
+              <li data-title="헬슐랭 가이드"><a href="https://youtu.be/9M6GxAuwMmo?si=gOopV6XCYwq5kHis" target="_blank" rel="noopener noreferrer"
+                aria-label="6. 헬슐랭 가이드 (YouTube 새 탭)"><img alt="" width="1280" height="720" decoding="async"></a></li>
+            </ul>
+          </div>
+          <p id="story-carousel-help" class="visually-hidden">좌우 방향키로 영상을 전환하고 스페이스바로 자동 재생을 켜거나 끌 수 있습니다.</p>
+          <p class="story-carousel-status visually-hidden" role="status" aria-atomic="true"></p>
+        </div>
       </section>
       <section class="brand-philosophy" aria-labelledby="philosophy-title">
         <h2 id="philosophy-title" lang="en">FROM MORTAL<br>TO IMMORTAL</h2>
