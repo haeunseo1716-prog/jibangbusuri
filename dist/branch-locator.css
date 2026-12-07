@@ -8,14 +8,21 @@
 .branch-locator {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 950fr) minmax(0, 850fr);
-  gap: clamp(16px, 1.25vw, 24px);
   padding: clamp(40px, 4.6875vw, 90px) clamp(24px, 2.395833vw, 46px) clamp(40px, 4.6875vw, 90px) clamp(24px, 2.604167vw, 50px);
   color: var(--color-dark-surface);
   background: var(--color-dark-surface);
   font: 500 16px / 1.2 var(--font-body);
   letter-spacing: -.025em;
+}
+
+.branch-locator-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 950fr) minmax(0, 850fr);
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+@media (width > 900px) {
+  .branch-locator-inner { max-width: 1700px; margin-inline: auto; }
 }
 
 .branch-map {
@@ -44,14 +51,15 @@
   display: flex;
   flex-direction: column;
   padding: 27px clamp(20px, 2.083333vw, 40px);
-  background: var(--color-warm-ivory);
+  color: var(--color-warm-ivory);
+  color-scheme: dark;
 }
 .branch-filters { display: grid; gap: 8px; flex: none; }
 .branch-field { position: relative; }
 .branch-field :is(select, input) {
   width: 100%;
   height: 41px;
-  border: 1px solid var(--color-dark-surface);
+  border: 1px solid var(--color-secondary-gray);
   border-radius: 0;
   padding: 0 42px 0 20px;
   background: transparent;
@@ -82,20 +90,20 @@
   scrollbar-gutter: stable;
 }
 .branch-list::-webkit-scrollbar { width: 12px; }
-.branch-list::-webkit-scrollbar-track { background: #e2ded4; }
-.branch-list::-webkit-scrollbar-thumb { background: #71634a; border: 2px solid #e2ded4; }
+.branch-list::-webkit-scrollbar-track { background: var(--color-dark-background); }
+.branch-list::-webkit-scrollbar-thumb { background: #71634a; border: 2px solid var(--color-dark-background); }
 @supports not selector(::-webkit-scrollbar) {
-  .branch-list { scrollbar-color: #71634a #e2ded4; scrollbar-width: thin; }
+  .branch-list { scrollbar-color: #71634a var(--color-dark-background); scrollbar-width: thin; }
 }
 .branch-card[hidden] { display: none; }
 .branch-card {
   display: grid;
   gap: 20px;
-  border: 1px solid var(--color-dark-surface);
+  border: 1px solid var(--color-secondary-gray);
   padding: 15px 20px;
 }
 .branch-card-heading h2, .branch-card-heading p, .branch-card dl, .branch-card dd { margin: 0; }
-.branch-card-heading h2 { color: var(--color-dark-background); font: 600 20px / 1.2 var(--font-body); }
+.branch-card-heading h2 { font: 600 20px / 1.2 var(--font-body); }
 .branch-card-heading p { color: var(--color-secondary-gray); margin-top: 4px; font-size: 14px; min-height: 17px; }
 .branch-card .branch-stats { margin-top: -4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 .branch-stats > div {
@@ -107,7 +115,7 @@
   gap: 4px;
   text-align: center;
   color: var(--color-warm-ivory);
-  background: var(--color-dark-surface);
+  background: var(--color-dark-background);
 }
 .branch-stats dt { font-size: 14px; color: var(--color-secondary-gray); }
 .branch-stats dd { font-size: 20px; font-weight: 600; letter-spacing: .02em; }
@@ -134,7 +142,8 @@
 .branch-empty { margin: 12px 0; }
 
 @media (max-width: 900px) {
-  .branch-locator { grid-template-columns: minmax(0, 1fr); padding: 28px 16px; }
+  .branch-locator { padding: 28px 16px; }
+  .branch-locator-inner { grid-template-columns: minmax(0, 1fr); }
   .branch-map { height: clamp(310px, 63vw, 510px); }
   .branch-panel { height: auto; padding: 20px 16px; }
   .branch-list { max-height: 520px; padding-right: 8px; }

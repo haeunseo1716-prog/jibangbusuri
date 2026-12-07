@@ -20,4 +20,4 @@
 
 Kakao Developers의 앱에서 카카오맵을 활성화하고 JavaScript 키의 SDK 도메인에 `https://jibang-busuri-redesign.haeunseo1716.chatgpt.site`를 등록한다. 브라우저용 JavaScript 키를 `dist/index.html`의 `kakao-maps-app-key` 메타 태그에 넣으면 지점 섹션에서 카카오 지도 SDK를 로드한다.
 
-첫 카카오 타일이 준비되면 카카오 지도로 전환한다. 키를 설정하기 전이나 로딩 실패 시에는 기존 다크 지도를 표시한다. 카카오 지도에서 지점 핀을 선택하면 지점 정보로 이동하고 확대 레벨 2를 적용한다. [카카오 지도 API 가이드](https://apis.map.kakao.com/web/guide/)
+키를 설정하면 카카오 지도만 로드하며, 실패하면 지도 영역에 안내를 표시한다. 키가 비어 있으면 기존 다크 지도를 표시한다. 카카오 지도에서 지점 핀을 선택하면 지점 정보로 이동하고 확대 레벨 2를 적용한다. [카카오 지도 API 가이드](https://apis.map.kakao.com/web/guide/)

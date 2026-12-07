@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="brand-cursor.css">
   <script src="brand-cursor.js" defer></script>
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-  <meta name="kakao-maps-app-key" content="">
+  <meta name="kakao-maps-app-key" content="529319902eebd093b2d954ea9ba4fa70">
   <link rel="stylesheet" href="branch-locator.css">
   <script src="assets/leaflet/leaflet.js" defer></script>
   <link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
@@ -106,62 +106,64 @@
       </section>
     </div>
     <section id="branch-locator" class="branch-locator" aria-label="지점 찾기">
-      <div class="branch-map" role="region" aria-label="지방부수리 지점 지도">
-        <div id="branch-map-canvas"></div>
-        <p class="branch-map-status" role="status" hidden>지도를 불러오는 중입니다.</p>
-        <noscript><p class="branch-map-status">지점 자세히 보기에서 네이버 지도를 열 수 있습니다.</p></noscript>
-      </div>
-      <div class="branch-panel">
-        <div class="branch-filters">
-          <div class="branch-field">
-            <select id="branch-region" aria-label="지역 선택">
-              <option value="">전체 지역</option>
-              <option>충남</option>
-              <option>인천</option>
-            </select>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9 8 9-8"/></svg>
-          </div>
-          <div class="branch-field">
-            <input id="branch-search" type="search" aria-label="지점명 검색" placeholder="지점명을 검색하세요">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
-          </div>
+      <div class="branch-locator-inner">
+        <div class="branch-map" role="region" aria-label="지방부수리 지점 지도">
+          <div id="branch-map-canvas"></div>
+          <p class="branch-map-status" role="status" hidden>지도를 불러오는 중입니다.</p>
+          <noscript><p class="branch-map-status">지점 자세히 보기에서 네이버 지도를 열 수 있습니다.</p></noscript>
         </div>
-        <div class="branch-list" tabindex="0" role="region" aria-label="지점 목록">
-          <article class="branch-card" data-region="충남" data-lat="36.8118894" data-lon="127.1106772" aria-labelledby="branch-01">
-            <div class="branch-card-heading">
-              <h2 id="branch-01">01. 천안 불당점</h2>
-              <p>충남 천안시 서북구 검은들1길 26 6층</p>
+        <div class="branch-panel">
+          <div class="branch-filters">
+            <div class="branch-field">
+              <select id="branch-region" aria-label="지역 선택">
+                <option value="">전체 지역</option>
+                <option>충남</option>
+                <option>인천</option>
+              </select>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9 8 9-8"/></svg>
             </div>
-            <dl class="branch-stats">
-              <div><dt>시설 규모</dt><dd>450평</dd></div>
-              <div><dt>운동 기구</dt><dd>150대</dd></div>
-              <div><dt>기구 브랜드</dt><dd>15개</dd></div>
-            </dl>
-            <dl class="branch-details">
-              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></svg>운영 시간</dt><dd>24시간 연중무휴</dd></div>
-              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17H2v-5l3-2 3-5h8l4 5 2 2v5h-2m-13 0h8M5 10h15M11 5v5"/><circle cx="5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>주차 안내</dt><dd>3시간 30분 무료</dd></div>
-              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3a9 9 0 0 1 8 8M13 7a5 5 0 0 1 4 4M2 6c0 8.3 7.7 16 16 16h2v-5l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5H2z"/></svg>전화 번호</dt><dd><a href="tel:0507-1344-7030">0507-1344-7030</a></dd></div>
-            </dl>
-            <a class="branch-link" href="https://map.naver.com/p/entry/place/1012207514" target="_blank" rel="noopener" aria-label="천안 불당점 네이버 지도에서 자세히 보기 (새 탭)">지점 자세히 보기</a>
-          </article>
-          <article class="branch-card" data-region="인천" data-lat="37.4020553" data-lon="126.6282699" aria-labelledby="branch-02">
-            <div class="branch-card-heading">
-              <h2 id="branch-02">02. 인천 송도점</h2>
-              <p>인천 연수구 인천타워대로 365 상가 A동 지하1층 101호</p>
+            <div class="branch-field">
+              <input id="branch-search" type="search" aria-label="지점명 검색" placeholder="지점명을 검색하세요">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
             </div>
-            <dl class="branch-stats">
-              <div><dt>시설 규모</dt><dd>1000평</dd></div>
-              <div><dt>운동 기구</dt><dd>240대</dd></div>
-              <div><dt>기구 브랜드</dt><dd>파나타 파일럿</dd></div>
-            </dl>
-            <dl class="branch-details">
-              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></svg>운영 시간</dt><dd>24시간 연중무휴</dd></div>
-              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17H2v-5l3-2 3-5h8l4 5 2 2v5h-2m-13 0h8M5 10h15M11 5v5"/><circle cx="5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>주차 안내</dt><dd>3시간 무료</dd></div>
-              <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3a9 9 0 0 1 8 8M13 7a5 5 0 0 1 4 4M2 6c0 8.3 7.7 16 16 16h2v-5l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5H2z"/></svg>전화 번호</dt><dd><a href="tel:0507-1390-2081">0507-1390-2081</a></dd></div>
-            </dl>
-            <a class="branch-link" href="https://map.naver.com/p/entry/place/2009546185" target="_blank" rel="noopener" aria-label="인천 송도점 네이버 지도에서 자세히 보기 (새 탭)">지점 자세히 보기</a>
-          </article>
-          <p class="branch-empty" role="status" hidden>검색 조건에 맞는 지점이 없습니다.</p>
+          </div>
+          <div class="branch-list" tabindex="0" role="region" aria-label="지점 목록">
+            <article class="branch-card" data-region="충남" data-lat="36.8118894" data-lon="127.1106772" aria-labelledby="branch-01">
+              <div class="branch-card-heading">
+                <h2 id="branch-01">01. 천안 불당점</h2>
+                <p>충남 천안시 서북구 검은들1길 26 6층</p>
+              </div>
+              <dl class="branch-stats">
+                <div><dt>시설 규모</dt><dd>450평</dd></div>
+                <div><dt>운동 기구</dt><dd>150대</dd></div>
+                <div><dt>기구 브랜드</dt><dd>15개</dd></div>
+              </dl>
+              <dl class="branch-details">
+                <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></svg>운영 시간</dt><dd>24시간 연중무휴</dd></div>
+                <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17H2v-5l3-2 3-5h8l4 5 2 2v5h-2m-13 0h8M5 10h15M11 5v5"/><circle cx="5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>주차 안내</dt><dd>3시간 30분 무료</dd></div>
+                <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3a9 9 0 0 1 8 8M13 7a5 5 0 0 1 4 4M2 6c0 8.3 7.7 16 16 16h2v-5l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5H2z"/></svg>전화 번호</dt><dd><a href="tel:0507-1344-7030">0507-1344-7030</a></dd></div>
+              </dl>
+              <a class="branch-link" href="https://map.naver.com/p/entry/place/1012207514" target="_blank" rel="noopener" aria-label="천안 불당점 네이버 지도에서 자세히 보기 (새 탭)">지점 자세히 보기</a>
+            </article>
+            <article class="branch-card" data-region="인천" data-lat="37.4020553" data-lon="126.6282699" aria-labelledby="branch-02">
+              <div class="branch-card-heading">
+                <h2 id="branch-02">02. 인천 송도점</h2>
+                <p>인천 연수구 인천타워대로 365 상가 A동 지하1층 101호</p>
+              </div>
+              <dl class="branch-stats">
+                <div><dt>시설 규모</dt><dd>1000평</dd></div>
+                <div><dt>운동 기구</dt><dd>240대</dd></div>
+                <div><dt>기구 브랜드</dt><dd>파나타 파일럿</dd></div>
+              </dl>
+              <dl class="branch-details">
+                <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></svg>운영 시간</dt><dd>24시간 연중무휴</dd></div>
+                <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17H2v-5l3-2 3-5h8l4 5 2 2v5h-2m-13 0h8M5 10h15M11 5v5"/><circle cx="5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>주차 안내</dt><dd>3시간 무료</dd></div>
+                <div><dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3a9 9 0 0 1 8 8M13 7a5 5 0 0 1 4 4M2 6c0 8.3 7.7 16 16 16h2v-5l-5-2-2 3a13 13 0 0 1-7-7l3-2-2-5H2z"/></svg>전화 번호</dt><dd><a href="tel:0507-1390-2081">0507-1390-2081</a></dd></div>
+              </dl>
+              <a class="branch-link" href="https://map.naver.com/p/entry/place/2009546185" target="_blank" rel="noopener" aria-label="인천 송도점 네이버 지도에서 자세히 보기 (새 탭)">지점 자세히 보기</a>
+            </article>
+            <p class="branch-empty" role="status" hidden>검색 조건에 맞는 지점이 없습니다.</p>
+          </div>
         </div>
       </div>
     </section>
